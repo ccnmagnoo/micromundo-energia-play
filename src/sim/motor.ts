@@ -36,7 +36,7 @@ export class Partida {
   constructor({ dif = 'normal', modo = 'general', semilla = 1, mapa = null, ajuste = null, referencia = false }: Opciones = {}) {
     const m = MOD[modo], b = DIF[dif] && { ...DIF[dif]!, ...ajuste }; if (!m || !b || !m.grados.includes(dif)) throw new Error(`El modo ${modo} no ofrece el grado ${dif}`);
     this.dif = dif; this.modoId = modo; this.modo = m; this.semilla = semilla; this.mapa = mapa; this.referencia = this.sinEventos = referencia; this.ajuste = ajuste && Object.keys(ajuste).length ? ajuste : null; this.sinMedalla = !!this.ajuste;
-    this.d = { ...b, metaAnio: m.metaAnio ?? b.metaAnio, ingresos: b.ingresos * m.escalaIngresos, metaLimpia: b.metaLimpia * m.escalaMetaLimpia, metaPoblacion: Math.round(b.metaPoblacion * m.escalaMetaPoblacion) };
+    this.d = { ...b, metaAnio: m.metaAnio ?? b.metaAnio, ingresos: b.ingresos * (referencia ? 1 : m.escalaIngresos), metaLimpia: b.metaLimpia * m.escalaMetaLimpia, metaPoblacion: Math.round(b.metaPoblacion * m.escalaMetaPoblacion) };
     this.dinero = this.d.dineroInicial; this.azar = semilla >>> 0;
     for (const [t, n] of Object.entries(B.centralesIniciales)) for (let k = 0; k < n; k++) {
       const sitio = mapa && buscarSitio(mapa, t, s => -Math.abs(distanciaCiudad(mapa, t, s) - 2) - (this.mapa!.tipo[s.j * mapa.N + s.i] === 'bosque' ? 9 : 0) - this.us.reduce((a, u) => a + (Math.hypot(u.sitio!.i - s.i, u.sitio!.j - s.j) < 3 ? 1 : 0), 0));
@@ -86,6 +86,15 @@ export class Partida {
   costoPoblar(hab: number) {
     const o = REGLAS.poblar.opciones.find(o => o.hab === hab), peso = Math.min(1.2, Math.sqrt(B.poblacionInicial / this.pob));
     return o ? { precio: o.precio * (.75 + this.pob / (4 * B.poblacionInicial)) * this.d.capex, alegria: o.alegria * peso, entorno: o.entorno * peso } : null;
+  }
+  /** Gasto diario en servicios. Crece más rápido que la población. */
+  private servicios(hab: number) { return B.serviciosHabDia * hab * (hab / 20000) ** B.serviciosExp; }
+  /** Lo que pagan al día los vecinos, según su alegría, el entorno y los años de la ciudad. */
+  private aporte(hab: number) { const madurez = 1 + Math.min(B.madurezMax, B.madurezAnual * this.anio); return this.d.ingresos * (hab * B.impuestoHabDia * (.4 + 1.2 * this.alegria / 100) * (.6 + .8 * this.entorno / 100) * madurez); }
+  /** Cambio diario con más vecinos, a la alegría y el entorno de hoy y si la energía alcanza. No incluye el combustible. */
+  gananciaPoblar(hab: number) {
+    const mw = this.demandaMedia() * hab / this.pob;
+    return { mw, ingreso: this.aporte(hab) + this.d.ingresos * mw * 24 * B.tarifaMWh, servicios: this.servicios(this.pob + hab) - this.servicios(this.pob) };
   }
   puedePoblar(hab: number): Resultado {
     const c = this.costoPoblar(hab); if (!c) return { ok: false, motivo: 'catalogo' };
@@ -201,7 +210,7 @@ export class Partida {
     const caro = this.activo('combustible');
     const { D, F, g, vert, fMax } = this.ac, tax = this.impuesto(), hab = this.pob; let co2 = 0, aire = 0, combustible = 0;
     for (const [t, e] of Object.entries(g)) { if (t === 'techos') continue; if (t === 'respaldo') { co2 += e * C.ciclo!.co2KgMWh; continue; } const c = C[t]!; co2 += e * c.co2KgMWh * (FOSILES.includes(t) ? 1 - .85 * this.n('captura') : 1); aire += e * c.aire * (1 - .30 * this.n('filtros')); combustible += e * c.combustibleMWh * (caro ? EV.combustible.factor : 1); }
-    const fijo = act.reduce((s, u) => s + C[u.tipo]!.opexDia, 0), impuesto = co2 / 1000 * tax, servicios = B.serviciosHabDia * hab * (hab / 20000) ** B.serviciosExp, interes = this.deuda * this.d.interesAnual / DIAS_ANIO;
+    const fijo = act.reduce((s, u) => s + C[u.tipo]!.opexDia, 0), impuesto = co2 / 1000 * tax, servicios = this.servicios(hab), interes = this.deuda * this.d.interesAnual / DIAS_ANIO;
     const costo = combustible + fijo + impuesto + servicios + interes;
     const U = this.usos(), tr = U.transp * hab / 1000 * 24 * (1 - U.ev), co2T = tr * B.transporteCO2KgMWh;
     const iAire = Math.min(1, (aire + tr * B.transporteAire) / (hab / 1000 * 24 * B.aireRef)), iCO2 = Math.min(1, (co2 + co2T) / (hab * B.co2RefKgHabDia));
@@ -210,8 +219,7 @@ export class Partida {
     const fallo = F / D, mejoras = Object.entries(this.mej).reduce((s, [k, n]) => s + M[k]!.alegria * n, 0);
     const meta = Math.max(0, Math.min(100, B.alegriaBase + B.pesoEntornoEnAlegria * (this.entorno - 60) - this.d.sensibilidadSocial * (this.rechazo(act) + 220 * fallo) + Math.min(B.alegriaMejorasMax, mejoras)));
     this.alegria += (meta - this.alegria) * B.inerciaAlegria;
-    const madurez = 1 + Math.min(B.madurezMax, B.madurezAnual * this.anio);
-    const energia = this.d.ingresos * (D - F) * B.tarifaMWh * (caro?.resp === 'b' ? EV.combustible.tarifa : 1), vecinos = this.d.ingresos * (hab * B.impuestoHabDia * (.4 + 1.2 * this.alegria / 100) * (.6 + .8 * this.entorno / 100) * madurez), ingreso = energia + vecinos;
+    const energia = this.d.ingresos * (D - F) * B.tarifaMWh * (caro?.resp === 'b' ? EV.combustible.tarifa : 1), vecinos = this.aporte(hab), ingreso = energia + vecinos;
     this.dinero += ingreso - costo; if (this.dinero < 0) this.dinero += this.dinero * this.d.interesAnual / 24;
     this.pob = Math.max(500, this.pob * (1 + B.crecimientoDia * this.modo.escalaCrecimiento * (this.alegria - 40) / 60 * (1 - this.pob / B.poblacionMax)));
     const gen = Object.values(g).reduce((a, b) => a + b, 0), fos = FOSILES.reduce((s, t) => s + (g[t] ?? 0), 0);

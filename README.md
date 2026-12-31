@@ -25,7 +25,7 @@ Toca la lupa para ver un buen lugar, o elige uno tú. Los tres recuadros muestra
 
 ### 3. Deja pasar el tiempo
 
-Usa 1x, 2x o 4x. Las líneas de puntos muestran qué centrales están alimentando la ciudad en ese momento. Si quieres crecer más rápido, toca la población y trae 250, 500 o 1.000 vecinos: cuesta dinero, alegría y entorno. El gráfico de abajo a la izquierda compara la energía que pide la ciudad con la que produces. Si falta, hay apagones y baja la alegría.
+Usa 1x, 4x u 8x. Las líneas de puntos muestran qué centrales están alimentando la ciudad en ese momento. Si quieres crecer más rápido, toca la población y trae 250, 500 o 1.000 vecinos: cuesta dinero, alegría y entorno. El gráfico de abajo a la izquierda compara la energía que pide la ciudad con la que produces. Si falta, hay apagones y baja la alegría.
 
 ### 4. Cuida la ciudad
 
@@ -74,7 +74,8 @@ Falta para las entregas siguientes: capas de información, tres ranuras de guard
 ## Dónde cambiar cosas
 
 - `src/config/*.json`: balance, dificultad, clima y terreno, copiados de la SPEC. Un valor inválido detiene la compilación.
-- `src/config/dificultad.json`: Experto usa ingresos 0,94 y obra 1,07 (la SPEC dice 0,92 y 1,08). Con los eventos y las demás reglas nuevas, los valores originales dejaban la estrategia de transición bajo el rango de 40 % a 70 % de victorias.
+- `src/config/dificultad.json`: Experto usa ingresos 0,74 y obra 1,07 (la SPEC dice 0,92 y 1,08). Multiplicado por `escalaIngresos`, 0,74 equivale a un 10 % más que antes, en vez del 40 % de los demás grados, para que siga siendo un desafío.
+- `src/config/modos.json`, `escalaIngresos`: 1,4 en general y 2,07 en escolar (antes 1 y 1,15), a pedido de Carlos para que la partida avance más rápido. Con eso, la estrategia de transición gana siempre en `npm run balance`, salvo en Experto, donde gana cerca del 88 % (la SPEC pedía entre 40 % y 70 %).
 - `src/config/reglas.json`: reglas propias del juego: terrenos válidos, sitios fijos, rescate, bono por pregunta, mínimos fósiles.
 - `src/config/eventos.json`: duración, costo y efecto de cada evento. La SPEC fija los efectos principales; los costos de las respuestas y el riesgo del temporal son valores propios.
 - `src/config/preguntas.json`: preguntas del modo escolar.

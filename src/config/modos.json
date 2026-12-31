@@ -2,14 +2,14 @@
   "general": {
     "nombre":"Público general","edad":"13 o más","grados":["relajado","normal","dificil","experto"],
     "centrales":null,"mejoras":null,
-    "metaAnio":null,"escalaMetaPoblacion":1,"escalaMetaLimpia":1,"escalaIngresos":1,"escalaDesbloqueo":1,"escalaCrecimiento":1,
+    "metaAnio":null,"escalaMetaPoblacion":1,"escalaMetaLimpia":1,"escalaIngresos":1.4,"escalaDesbloqueo":1,"escalaCrecimiento":1,
     "derrota":true,"rescates":0,"textos":"general","fichas":false,"preguntas":false,"compartir":true
   },
   "escolar": {
     "nombre":"Escolar","edad":"8 a 12","grados":["relajado","normal","dificil"],
     "centrales":["carbon","ciclo","solar","eolica","hidro","geotermia","undimotriz","bateria"],
     "mejoras":["led","aislamiento","autosElec","transporte","techosSolares","parques"],
-    "metaAnio":10,"escalaMetaPoblacion":0.4,"escalaMetaLimpia":0.7,"escalaIngresos":1.15,"escalaDesbloqueo":0.6,"escalaCrecimiento":1.5,
+    "metaAnio":10,"escalaMetaPoblacion":0.4,"escalaMetaLimpia":0.7,"escalaIngresos":2.07,"escalaDesbloqueo":0.6,"escalaCrecimiento":1.5,
     "derrota":false,"rescates":2,"textos":"escolar","fichas":true,"preguntas":true,"compartir":false
   }
 }

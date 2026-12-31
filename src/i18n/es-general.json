@@ -166,7 +166,7 @@
     "credito": "Supera el préstamo máximo.",
     "animo": "Nadie quiere mudarse aquí. Sube la alegría a {n}."
   },
-  "poblar": "Llegan de una vez y falta espacio: bajan la alegría y el entorno. Se recuperan con los días si la ciudad está bien, pero el consumo y el transporte quedan más altos. En una ciudad grande se nota menos, y cuesta más.",
+  "poblar": "Llegan de una vez y falta espacio: bajan la alegría y el entorno. Se recuperan con los días si la ciudad está bien, pero el consumo y el transporte quedan más altos. En una ciudad grande se nota menos, y cuesta más. El ingreso supone que la energía alcanza, y no descuenta el combustible.",
   "terreno": {
     "llano": "Suelo plano",
     "loma o llano ventoso": "Mejor en colinas",

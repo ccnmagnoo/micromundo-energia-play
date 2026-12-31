@@ -7,7 +7,7 @@ export const $sel = atom<Seleccion>({ q: 'nada' });
 export type Familia = 'convencional' | 'renovable' | 'almacenar' | 'mejoras';
 /** Familia abierta en el muelle de construcción. */
 export const $familia = atom<Familia>('renovable');
-export const $velocidad = atom<0 | 1 | 2 | 4>(0);
+export const $velocidad = atom<0 | 1 | 4 | 8>(0);
 /** Cambia cada vez que la partida avanza una hora o recibe una acción. */
 export const $pulso = atom(0);
 export const $calidad = atom<Calidad>('alta');
