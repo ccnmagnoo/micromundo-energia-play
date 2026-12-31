@@ -1,0 +1,20 @@
+@import './comun.css';
+body { min-height: 100dvh; background: #003a38; color: var(--crema); overflow-x: hidden; }
+:focus-visible { outline-color: var(--oro); }
+.portada { position: fixed; inset: 0 0 0 auto; width: 78vw; height: 100dvh; object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+main { position: relative; min-height: 100dvh; width: min(480px, 100%); padding: 40px clamp(20px, 5vw, 72px); box-sizing: content-box; max-width: calc(100vw - 2 * clamp(20px, 5vw, 72px)); display: flex; flex-direction: column; justify-content: center; gap: 20px; font-size: 17px; }
+.marca { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--oro); }
+h1 { font: 600 clamp(40px, 5.4vw, 68px)/1.02 var(--titulo); letter-spacing: -.02em; text-wrap: balance; } h1 em { color: var(--oro); font-weight: 500; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; font-size: 15px; } form button:not(.principal) { background: none; border: 1.5px solid var(--crema); border-radius: 10px; padding: 9px 18px; font-weight: 700; }
+.principal { background: var(--oro); color: var(--fondo); } .principal:hover:not(:disabled) { background: #ffdc85; }
+label { display: flex; align-items: center; gap: 8px; } input { width: 112px; background: rgba(4,27,30,.7); border: 1.5px solid rgba(246,240,227,.5); border-radius: 10px; padding: 8px 10px; } input::placeholder { color: #bccac0; } .fase { font-size: 13px; color: #c3d0c4; }
+@media (max-width: 760px) { .portada { width: 100vw; opacity: .35; -webkit-mask-image: none; mask-image: none; } }
+form { flex-direction: column; align-items: stretch; gap: 14px; } #continuar { align-self: flex-start; font-size: 15px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } legend { padding: 0 0 6px; font-weight: 700; color: var(--oro); }
+fieldset label { position: relative; display: block; cursor: pointer; } fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } fieldset label > span { display: block; height: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid rgba(246,240,227,.42); background: rgba(4,27,30,.62); line-height: 1.3; } fieldset small { display: block; color: #c3d0c4; font-size: 12.5px; } fieldset input:checked + span { border-color: var(--oro); background: #0f4a47; } fieldset input:checked + span b::before { content: '✓ '; color: var(--oro); } fieldset input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+details { background: rgba(4,27,30,.72); border-radius: 12px; padding: 10px 14px; } summary { cursor: pointer; font-weight: 700; } details[open] > * + * { margin-top: 10px; } details p { font-size: 13.5px; }
+.controles { display: grid; gap: 8px; max-height: 300px; overflow: auto; padding-right: 8px; } .controles label { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; font-size: 13.5px; } .controles input { grid-column: 1 / 3; width: 100%; padding: 0; accent-color: var(--oro); background: none; border: 0; } output { font-weight: 700; font-variant-numeric: tabular-nums; } output.cambio { color: var(--oro); } .codigo input { flex: 1; min-width: 0; }
+.partir { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } main { padding-block: 28px; gap: 16px; font-size: 16px; } h1 { font-size: clamp(36px, 4.4vw, 58px); }
+/* Tarjeta de desarrollador. En modo escolar no hay enlaces externos. */
+#autor { position: fixed; right: 20px; bottom: 20px; z-index: 2; } #autor .dev-card { background: rgba(13,46,49,.82); } .escolar #autor .dev-links { display: none; } .escolar #autor .dev-card { padding-right: 18px; }
+@media (max-width: 1100px) { #autor { position: static; display: flex; justify-content: center; padding: 4px 16px 24px; } }

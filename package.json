@@ -1,0 +1,32 @@
+{
+  "name": "micromundo-energia-play",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Juego isométrico 3D de gestión energética: haz crecer una ciudad de forma sostenible",
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validar && astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "validar": "node scripts/validar.ts",
+    "balance": "node scripts/balance.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0",
+    "astro": "^7.5.3",
+    "nanostores": "^1.5.5",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.0.0",
+    "@types/three": "0.188.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

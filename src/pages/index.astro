@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/fraunces/index.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/manrope/index.css';
+import '../estilos/inicio.css';
+import { Image } from 'astro:assets';
+import portada from '../assets/portada.png';
+import foto from '../assets/developer.jpg';
+import Developer from '../assets/Developer.astro';
+import { icono } from '../interfaz/iconos.ts';
+import { DIF, MOD } from '../sim/datos.ts';
+import { CONTROLES } from '../sim/ajuste.ts';
+import { ent, pct } from '../interfaz/formato.ts';
+
+const NOMBRES: Record<string, [string, string]> = {
+  dineroInicial: ['Dinero inicial', 'cr'], ingresos: ['Ingresos', 'x'], capex: ['Costo de obra', 'x'], demandaAnual: ['Alza anual del consumo', '%1'], volatilidadClima: ['Clima cambiante', 'x'],
+  impuestoCO2Inicial: ['Impuesto al CO₂ inicial', 'cr/t'], impuestoCO2Anual: ['Alza anual del impuesto', 'cr/t'], sensibilidadSocial: ['Sensibilidad social', 'x'], eventosPorAno: ['Eventos por año', ''], pronosticoDias: ['Días de pronóstico', ''],
+  interesAnual: ['Interés anual', '%'], deudaMax: ['Deuda máxima', 'cr'], metaAnio: ['Plazo en años', ''], metaPoblacion: ['Meta de población', ''], metaLimpia: ['Meta de energía limpia', '%'], metaIndice: ['Meta de alegría y entorno', ''],
+};
+const lema: Record<string, string> = { relajado: 'Más dinero y clima amable', normal: 'El punto de partida', dificil: 'Menos margen y más eventos', experto: 'Cada decisión cuenta' };
+const metas = Object.fromEntries(Object.entries(MOD).map(([m, x]) => [m, Object.fromEntries(x.grados.map(g => { const d = DIF[g]!; return [g, `${ent(d.metaPoblacion * x.escalaMetaPoblacion)} habitantes, ${pct(d.metaLimpia * x.escalaMetaLimpia)} de energía limpia y ${d.metaIndice} de alegría y ${m === 'escolar' ? 'naturaleza' : 'entorno'}, en ${x.metaAnio ?? d.metaAnio} años.`]; }))]));
+---
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href="/icono.svg" type="image/svg+xml" /><title>Micromundo Energía Play</title><meta name="description" content="Haz crecer una ciudad y decide con qué energía." /></head>
+  <body>
+    <Image src={portada} alt="Maqueta isométrica con mar, bosque, cordillera y una ciudad" class="portada" widths={[800, 1600]} sizes="100vw" loading="eager" />
+    <main>
+      <p class="marca"><Fragment set:html={icono('rayo')} />Micromundo Energía Play</p>
+      <h1>Una ciudad que crece <em>pide más energía.</em></h1>
+      <p>El carbón la resuelve hoy y la complica cada año. El sol y el viento cuestan más y dependen del clima. Tú decides.</p>
+      <a id="continuar" class="principal" href="/jugar?continuar=1" hidden>Continuar partida</a>
+      <form action="/jugar" method="get">
+        <fieldset class="modos"><legend>Modo</legend>
+          <label><input type="radio" name="modo" value="general" checked /><span><b>Público general</b><small>13 años o más. Todas las centrales y cifras.</small></span></label>
+          <label><input type="radio" name="modo" value="escolar" /><span><b>Escolar</b><small>8 a 12 años. Con guía, fichas y preguntas.</small></span></label>
+        </fieldset>
+        <fieldset class="grados"><legend>Dificultad</legend>
+          {Object.entries(DIF).map(([k, d]) => <label data-grado={k}><input type="radio" name="dif" value={k} checked={k === 'normal'} /><span><b>{d.nombre}</b><small>{lema[k]}</small></span></label>)}
+        </fieldset>
+        <p id="meta" class="fase"></p>
+        <details id="personalizar"><summary>Personalizar la partida</summary>
+          <p>Mueve los controles para cambiar el grado elegido. Estas partidas no dan medalla.</p>
+          <div class="controles">{Object.entries(CONTROLES).map(([k, c]) => <label><span>{NOMBRES[k]![0]}</span><output data-de={k}></output><input type="range" data-parametro={k} data-unidad={NOMBRES[k]![1]} min={c.min} max={c.max} step={c.paso} /></label>)}</div>
+          <label class="codigo">Código <input id="codigo" name="codigo" spellcheck="false" autocomplete="off" placeholder="sin cambios" /></label><p id="error-codigo" class="fase" role="status"></p>
+        </details>
+        <div class="partir"><button class="principal" id="nueva">Nueva partida</button><label>Número de mapa <input name="semilla" type="number" min="1" max="999999" placeholder="al azar" /></label></div>
+      </form>
+    </main>
+    <footer id="autor"><Developer name="Carlos" photo={foto} github="ccnmagnoo" email="crcamposn@gmail.com" phone="+56948611376" /></footer>
+    <script type="application/json" id="metas" set:html={JSON.stringify(metas)} />
+    <script>
+      import { leer } from '../estado/guardado.ts';
+      import { DIF, MOD } from '../sim/datos.ts';
+      import { aCodigo, CONTROLES, deCodigo, type Ajuste, type Parametro } from '../sim/ajuste.ts';
+      import { ent } from '../interfaz/formato.ts';
+      const $ = <T extends HTMLElement = HTMLInputElement>(s: string) => document.querySelector<T>(s)!, metas = JSON.parse($('#metas').textContent!), codigo = $('#codigo'), barras = [...document.querySelectorAll<HTMLInputElement>('[data-parametro]')];
+      let ajuste: Ajuste = {}; const elegido = (n: string) => $(`[name=${n}]:checked`).value;
+      const ver = (v: number, u: string) => u[0] === '%' ? `${(v * 100).toLocaleString('es-CL', { maximumFractionDigits: 1 })} %` : u === 'x' ? `× ${v.toLocaleString('es-CL', { maximumFractionDigits: 2 })}` : u === 'cr/t' ? `${v.toLocaleString('es-CL', { maximumFractionDigits: 3 })} cr/t` : `${ent(v)}${u ? ` ${u}` : ''}`;
+      function pintar(conCodigo = true) {
+        const modo = elegido('modo'); document.body.classList.toggle('escolar', modo === 'escolar'); for (const l of document.querySelectorAll<HTMLElement>('[data-grado]')) { const si = MOD[modo]!.grados.includes(l.dataset.grado!); l.hidden = !si; if (!si && l.querySelector('input')!.checked) $('[name=dif][value=dificil]').checked = true; }
+        const dif = elegido('dif'), base = DIF[dif]!, cambios = Object.keys(ajuste).length; $('#personalizar').hidden = modo === 'escolar'; codigo.disabled = modo === 'escolar' || !cambios && !codigo.value;
+        for (const b of barras) { const k = b.dataset.parametro as Parametro, v = ajuste[k] ?? base[k]; b.value = String(v); const o = $(`[data-de=${k}]`); o.textContent = ver(v, b.dataset.unidad!); o.classList.toggle('cambio', ajuste[k] !== undefined); }
+        if (conCodigo) codigo.value = cambios ? aCodigo(dif, ajuste) : ''; codigo.disabled = modo === 'escolar'; $('#meta').textContent = cambios && modo === 'general' ? 'Partida personalizada: metas y plazo según tus controles.' : `Meta: ${metas[modo][dif]}`;
+      }
+      for (const r of document.querySelectorAll('[name=modo],[name=dif]')) r.addEventListener('change', () => pintar());
+      for (const b of barras) b.addEventListener('input', () => { const k = b.dataset.parametro as Parametro, v = +b.value; if (Math.abs(v - DIF[elegido('dif')]![k]) < CONTROLES[k].paso / 2) delete ajuste[k]; else ajuste[k] = v; $('#error-codigo').textContent = ''; pintar(); });
+      codigo.addEventListener('input', () => { const c = codigo.value.trim(), x = c ? deCodigo(c) : null; $('#error-codigo').textContent = c && !x ? 'Ese código no es válido.' : ''; codigo.setCustomValidity(c && !x ? 'Código no válido' : ''); if (x) { ajuste = x.ajuste; $(`[name=dif][value=${x.dif}]`).checked = true; } else if (!c) ajuste = {}; if (x || !c) pintar(false); });
+      pintar(); if (leer()) $('#continuar').hidden = false;
+    </script>
+  </body>
+</html>

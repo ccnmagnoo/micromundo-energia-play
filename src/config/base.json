@@ -1,0 +1,76 @@
+{
+  "horasDia": 24,
+  "diasEstacion": 6,
+  "poblacionInicial": 5000,
+  "kwHab": {
+    "iluminacion": 0.15,
+    "climatizacion": 0.35,
+    "equipos": 0.2,
+    "industria": 0.3
+  },
+  "transporteKwHab": 0.9,
+  "transporteCO2KgMWh": 250,
+  "transporteAire": 0.18,
+  "ahorroElectrico": 0.7,
+  "perdidasRed": 0.08,
+  "perfilHora": [
+    0.7,
+    0.65,
+    0.62,
+    0.6,
+    0.62,
+    0.7,
+    0.85,
+    1.0,
+    1.05,
+    1.05,
+    1.05,
+    1.05,
+    1.05,
+    1.02,
+    1.0,
+    1.0,
+    1.05,
+    1.15,
+    1.3,
+    1.38,
+    1.35,
+    1.22,
+    1.0,
+    0.82
+  ],
+  "tarifaMWh": 0.55,
+  "impuestoHabDia": 0.01,
+  "madurezAnual": 0.01,
+  "madurezMax": 0.2,
+  "crecimientoDia": 0.013,
+  "poblacionMax": 120000,
+  "indiceInicial": {
+    "alegria": 60,
+    "entorno": 75
+  },
+  "pesosEntorno": {
+    "aire": 45,
+    "co2": 35,
+    "eco": 20
+  },
+  "co2RefKgHabDia": 30,
+  "ecoRef": 80,
+  "inerciaEntorno": 0.025,
+  "inerciaAlegria": 0.1,
+  "derrota": {
+    "alegria": 15,
+    "entorno": 20,
+    "dias": 10
+  },
+  "aireRef": 1.5,
+  "serviciosHabDia": 0.01,
+  "alegriaBase": 60,
+  "alegriaMejorasMax": 16,
+  "serviciosExp": 0.7,
+  "pesoEntornoEnAlegria": 0.4,
+  "fatigaMax": 4,
+  "centralesIniciales": {
+    "diesel": 2
+  }
+}

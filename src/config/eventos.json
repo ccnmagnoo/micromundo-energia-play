@@ -1,0 +1,8 @@
+{
+  "calor":       { "dias": 3,  "defecto": "b", "a": { "fijo": 200, "hab": 0.015 }, "b": { "fijo": 0, "hab": 0 }, "climatizacion": 1.3, "climatizacionCampana": 1.1 },
+  "sequia":      { "dias": 12, "defecto": "a", "a": { "fijo": 0, "hab": 0 }, "b": { "fijo": 300, "hab": 0.02 }, "aporte": 0.3333, "topeGuardando": 0.5, "respaldo": 0.15 },
+  "combustible": { "dias": 12, "defecto": "a", "a": { "fijo": 0, "hab": 0 }, "b": { "fijo": 0, "hab": 0 }, "factor": 1.8, "tarifa": 1.2, "alegria": 5 },
+  "temporal":    { "dias": 1,  "defecto": "b", "a": { "fijo": 250, "hab": 0.02 }, "b": { "fijo": 0, "hab": 0 }, "viento": 31, "riesgo": 0.6, "corte": 0.12, "horas": [17, 23], "reparar": { "fijo": 100, "hab": 0.008 } },
+  "protesta":    { "dias": 1,  "defecto": "b", "a": { "fijo": 200, "hab": 0.02 }, "b": { "fijo": 0, "hab": 0 }, "rechazoMin": 6.5, "alegria": 5 },
+  "subsidio":    { "dias": 6,  "defecto": "a", "a": { "fijo": 0, "hab": 0 }, "b": { "fijo": 0, "hab": 0 }, "descuento": 0.25, "diasEspera": 12, "descuentoEspera": 0.15 }
+}

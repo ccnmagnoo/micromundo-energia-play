@@ -1,0 +1,23 @@
+// La partida se guarda como semilla más lista de acciones, y se reconstruye repitiéndolas.
+// Versión 2: las partidas del prototipo usaban otras reglas y no se pueden repetir; quedan intactas en su clave antigua.
+import { z } from 'zod';
+import type { Partida, Registro } from '../sim/motor.ts';
+
+const CLAVE = 'micromundo-energia-play:partida-2';
+const sitio = z.object({ i: z.int(), j: z.int() }).nullable(), t = z.int().min(0);
+const accion = z.discriminatedUnion('a', [
+  z.object({ a: z.literal('construir'), tipo: z.string(), sitio }), z.object({ a: z.literal('mejorar'), tipo: z.string() }), z.object({ a: z.literal('retirar'), id: z.int() }),
+  z.object({ a: z.literal('prestar'), monto: z.number().positive() }), z.object({ a: z.literal('pagar'), monto: z.number().positive() }), z.object({ a: z.literal('orden'), orden: z.enum(['limpio', 'barato']) }),
+  z.object({ a: z.literal('responder'), n: t, resp: z.enum(['a', 'b']) }), z.object({ a: z.literal('contestar'), opcion: t }),
+]);
+const Guardada = z.object({ version: z.literal(2), semilla: z.int(), dif: z.string(), modo: z.string(), ajuste: z.record(z.string(), z.number()).nullable(), t, registro: z.array(z.object({ t, accion })) });
+export type Guardada = z.infer<typeof Guardada> & { registro: Registro[] };
+
+export function guardar(p: Partida) {
+  const g: Guardada = { version: 2, semilla: p.semilla, dif: p.dif, modo: p.modoId, ajuste: p.ajuste as Record<string, number> | null, t: p.t, registro: p.registro };
+  try { localStorage.setItem(CLAVE, JSON.stringify(g)); return true; } catch { return false; }
+}
+export function leer(): Guardada | null {
+  try { const r = Guardada.safeParse(JSON.parse(localStorage.getItem(CLAVE) ?? 'null')); return r.success ? r.data as Guardada : null; } catch { return null; }
+}
+export const borrar = () => { try { localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ } };

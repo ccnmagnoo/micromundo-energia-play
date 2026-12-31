@@ -1,0 +1,287 @@
+{
+  "nombres": {
+    "ciclo": "Central a gas",
+    "solar": "Paneles solares",
+    "eolica": "Aerogeneradores",
+    "hidro": "Represa",
+    "geotermia": "Calor de la Tierra",
+    "undimotriz": "Energía de las olas",
+    "led": "Luces LED",
+    "aislamiento": "Casas abrigadas",
+    "transporte": "Buses y ciclovías",
+    "parques": "Parques y árboles"
+  },
+  "interfaz": {
+    "alegria": "Alegría",
+    "entorno": "Naturaleza",
+    "impuesto": "Multa por contaminar",
+    "rechazo": "Vecinos molestos"
+  },
+  "centrales": {
+    "carbon": {
+      "lema": "Quema carbón para hacer electricidad",
+      "pro": "Es barata y funciona a toda hora.",
+      "contra": "Su humo ensucia el aire y molesta a los vecinos."
+    },
+    "ciclo": {
+      "lema": "Quema gas para hacer electricidad",
+      "pro": "Ensucia menos que el carbón.",
+      "contra": "Igual contamina, y el gas cuesta dinero."
+    },
+    "solar": {
+      "lema": "Convierte la luz del sol en electricidad",
+      "pro": "No hace humo ni ruido.",
+      "contra": "De noche o con nubes no produce nada."
+    },
+    "eolica": {
+      "lema": "El viento mueve sus aspas",
+      "pro": "No contamina, y puede funcionar de noche.",
+      "contra": "Si no hay viento, se detiene."
+    },
+    "hidro": {
+      "lema": "Guarda agua y la usa para mover turbinas",
+      "pro": "Entrega energía justo cuando la necesitas.",
+      "contra": "Ocupa un valle y sufre si no llueve."
+    },
+    "geotermia": {
+      "lema": "Usa el calor que hay bajo el suelo",
+      "pro": "Funciona siempre y casi no contamina.",
+      "contra": "Solo hay dos lugares donde se puede construir."
+    },
+    "undimotriz": {
+      "lema": "Las olas la hacen subir y bajar",
+      "pro": "Nadie se queja de ella.",
+      "contra": "Cada una entrega poca energía."
+    },
+    "bateria": {
+      "lema": "Guarda la energía que sobra",
+      "pro": "Guarda sol de día para usarlo de noche.",
+      "contra": "No crea energía: solo la guarda."
+    }
+  },
+  "mejoras": {
+    "led": {
+      "lema": "La misma luz con menos energía",
+      "pro": "La ciudad gasta menos en iluminación."
+    },
+    "aislamiento": {
+      "lema": "Paredes y ventanas que guardan el calor",
+      "pro": "Se necesita menos calefacción."
+    },
+    "autosElec": {
+      "lema": "Andan con electricidad",
+      "pro": "El aire queda más limpio.",
+      "contra": "Se cargan en tu red: necesitarás más energía."
+    },
+    "transporte": {
+      "lema": "Mucha gente viaja junta",
+      "pro": "Hay menos autos y menos humo."
+    },
+    "techosSolares": {
+      "lema": "Paneles sobre las casas",
+      "pro": "Dan energía sin ocupar terreno.",
+      "contra": "De noche o con nubes no producen."
+    },
+    "parques": {
+      "lema": "Más verde para todos",
+      "pro": "Mejoran el aire y alegran a la gente."
+    }
+  },
+  "fuentes": {
+    "firme": "Calor de la Tierra",
+    "reserva": "Baterías",
+    "gas": "Gas"
+  },
+  "terreno": {
+    "llano": "Suelo plano",
+    "loma o llano ventoso": "Colinas o suelo plano",
+    "costa": "Mar, cerca de la orilla",
+    "río": "Uno de 3 lugares del río",
+    "zona termal": "Uno de 2 lugares con vapor"
+  },
+  "motivos": {
+    "poblacion": "Tu ciudad todavía es pequeña para esto.",
+    "maximo": "Ya tienes todas las que se puede.",
+    "dinero": "Te falta dinero.",
+    "terreno": "Este suelo no sirve para esta central.",
+    "pendiente": "El suelo está muy inclinado.",
+    "reservado": "Este lugar se guarda para otra central."
+  },
+  "avisos": {
+    "nublado": "¡Está nublado! Los paneles solares marcan 0 hasta que salga el sol.",
+    "calma": "No hay viento. Los aerogeneradores están quietos.",
+    "corte": "¡Mucho viento! Los aerogeneradores se frenan para no romperse.",
+    "apagon": "¡Hay un apagón! La ciudad pide más energía de la que tienes.",
+    "lista": "¡Ya funciona! {n}.",
+    "deuda": "Gastas más de lo que ganas. Mira en qué se va el dinero.",
+    "carbonViejo": "El humo del carbón molesta más cada año.",
+    "desbloqueo": "¡Nuevo! {n}",
+    "peligro": "La ciudad está en problemas. Llegará ayuda en {n}.",
+    "metas": "¡Vas muy bien! Sigue así {n} más y ganas.",
+    "rescate": "La ciudad recibió ayuda para empezar de nuevo. {n}",
+    "sinAyuda": "Ya no queda ayuda. Puedes seguir jugando, sin medalla.",
+    "solo": "No respondiste a «{n}», así que no se gastó dinero.",
+    "colapso": "La naturaleza está muy dañada. Cambia el humo por energía limpia."
+  },
+  "eventos": {
+    "calor": {
+      "titulo": "¡Qué calor!",
+      "texto": "Todos encienden el ventilador durante 3 días.",
+      "a": "Enseñar a ahorrar",
+      "aSub": "se gasta menos energía",
+      "b": "Esperar",
+      "bSub": "gratis"
+    },
+    "sequia": {
+      "titulo": "No llueve",
+      "texto": "Tu represa recibe poca agua durante 12 días.",
+      "a": "Guardar agua",
+      "aSub": "la represa trabaja a la mitad",
+      "b": "Comprar energía",
+      "bSub": "llega desde otra ciudad"
+    },
+    "combustible": {
+      "titulo": "El combustible subió",
+      "texto": "Quemar carbón, gas o diésel cuesta casi el doble por 12 días.",
+      "a": "Pagar más",
+      "aSub": "los vecinos no lo notan",
+      "b": "Subir la cuenta de la luz",
+      "bSub": "la gente se enoja un poco"
+    },
+    "temporal": {
+      "titulo": "¡Viene un temporal!",
+      "texto": "El viento fuerte puede cortar los cables.",
+      "a": "Proteger los cables",
+      "aSub": "no habrá cortes",
+      "b": "Arreglar después",
+      "bSub": "puede haber cortes"
+    },
+    "protesta": {
+      "titulo": "Los vecinos reclaman",
+      "texto": "Les molesta una central: {n}. También puedes retirarla hoy.",
+      "a": "Ayudar a los vecinos",
+      "aSub": "siguen contentos",
+      "b": "No hacer nada",
+      "bSub": "la gente se enoja"
+    },
+    "subsidio": {
+      "titulo": "¡Hay una oferta!",
+      "texto": "Está más barata: {n}.",
+      "a": "Gran oferta corta",
+      "aSub": "mucho más barata por 6 días",
+      "b": "Oferta larga",
+      "bSub": "algo más barata por 12 días"
+    }
+  },
+  "fin": {
+    "victoria": [
+      "¡Tu ciudad lo logró!",
+      "Es grande, feliz y limpia, y se mantuvo así un año entero."
+    ],
+    "plazo": [
+      "Pasaron los 10 años",
+      "No cumpliste todas las metas a la vez. Mira qué decidiste y sigue jugando si quieres."
+    ]
+  },
+  "fichas": {
+    "carbon": {
+      "que": "Una central que quema una roca negra llamada carbón.",
+      "como": "El fuego calienta agua. El vapor mueve una rueda que hace electricidad."
+    },
+    "ciclo": {
+      "que": "Una central que quema gas natural.",
+      "como": "El gas mueve una turbina. Su calor sobrante mueve otra más."
+    },
+    "solar": {
+      "que": "Placas que atrapan la luz del sol.",
+      "como": "La luz empuja partículas muy pequeñas dentro del panel. Eso es electricidad."
+    },
+    "eolica": {
+      "que": "Torres altas con tres aspas.",
+      "como": "El viento gira las aspas, y las aspas mueven un generador."
+    },
+    "hidro": {
+      "que": "Un muro grande que junta el agua de un río.",
+      "como": "El agua baja con fuerza y hace girar una turbina."
+    },
+    "geotermia": {
+      "que": "Una central sobre un lugar con agua muy caliente bajo tierra.",
+      "como": "El vapor sube por un tubo y mueve una turbina."
+    },
+    "undimotriz": {
+      "que": "Máquinas que flotan en el mar.",
+      "como": "Las olas las mueven, y ese movimiento se vuelve electricidad."
+    },
+    "bateria": {
+      "que": "Cajas que guardan electricidad, como las de un teléfono.",
+      "como": "Se cargan cuando sobra energía y se descargan cuando falta."
+    }
+  },
+  "cierre": [
+    "¿Qué decisión cambió más a tu ciudad? ¿Por qué?",
+    "¿Qué pasó en los días nublados o sin viento? ¿Cómo lo resolviste?",
+    "¿De dónde viene la energía en el lugar donde vives?"
+  ],
+  "guia": {
+    "diesel": [
+      "Tu ciudad usa diésel",
+      "Es caro y hace humo. Se lleva casi todo el dinero."
+    ],
+    "elegir": [
+      "¿Cuál construimos?",
+      "Elige tu primera central. Todas tienen algo bueno y algo malo."
+    ],
+    "primeras": {
+      "carbon": "Siempre funciona, hace humo",
+      "solar": "Limpia, solo de día",
+      "eolica": "Limpia, si hay viento"
+    },
+    "colocar": [
+      "¿Dónde la ponemos?",
+      "Toca la lupa y te muestro un buen lugar. Después toca Construir."
+    ],
+    "obra": [
+      "¡Manos a la obra!",
+      "Toca 4x para que el tiempo pase más rápido."
+    ],
+    "espera": [
+      "¡Ya funciona!",
+      "Mira cómo cambia durante el día."
+    ],
+    "clima": {
+      "nubes": [
+        "¡Se nubló!",
+        "Sin sol, los paneles marcan 0. El diésel ayuda mientras tanto."
+      ],
+      "noche": [
+        "¡Se hizo de noche!",
+        "Sin sol, los paneles marcan 0. El diésel ayuda mientras tanto."
+      ],
+      "viento": [
+        "Todo depende del viento",
+        "Si no sopla, las aspas paran. El diésel ayuda mientras tanto."
+      ],
+      "humo": [
+        "Funciona, pero hace humo",
+        "El humo daña la naturaleza y molesta a los vecinos."
+      ],
+      "firme": [
+        "¡Funciona siempre!",
+        "No necesita sol ni viento. Ahora gastas menos diésel."
+      ]
+    },
+    "led": [
+      "Gastemos menos energía",
+      "Las luces LED alumbran igual y gastan menos. Están en Ciudad."
+    ],
+    "sinCaja": "Las luces LED cuestan {c}. Junta un poco más de dinero.",
+    "baja": [
+      "¡Bajó el gasto!",
+      "La ciudad ahora necesita {x} menos de energía."
+    ],
+    "meta": [
+      "¡Ahora te toca a ti!",
+      "Llena los cuatro anillos y mantenlos así un año entero."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "reventa": 0.1,
+  "bonoSolarDesierto": 0.15,
+  "eolicaFueraDeColina": 0.85,
+  "rechazoDistancia": { "cerca": 6, "lejos": 16, "minimo": 0.5 },
+  "ciudad": { "radio": 7, "pobMaxLotes": 60000 },
+  "pendienteMax": 1.3,
+  "terrenos": {
+    "llano": ["pradera", "agricola", "desierto", "bosque"],
+    "loma o llano ventoso": ["colina", "pradera", "agricola", "desierto"],
+    "llano árido": ["desierto"],
+    "agrícola": ["agricola"],
+    "mar": ["mar"],
+    "costa": ["mar"],
+    "costa o río": ["pradera", "agricola", "desierto", "colina", "playa"]
+  },
+  "costaMax": 6,
+  "aguaMax": 4,
+  "sitiosFijos": { "hidro": 3, "geotermia": 2, "bombeo": 2 },
+  "sitiosMinimos": { "csp": 1, "biomasa": 2, "nuclear": 1, "eolicaMarina": 8, "undimotriz": 8 },
+  "minimosFosiles": true,
+  "costoAlmacenMWh": 0.3,
+  "prestamoPaso": 500,
+  "rescate": { "dinero": 1500, "alegria": 45 },
+  "bonoPregunta": 150
+}

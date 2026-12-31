@@ -1,0 +1,14 @@
+{
+  "led":          {"nombre":"Iluminación LED","niveles":3,"costoFijo":300,"costoHab":0.03,"desbloqueoPob":0,"efecto":{"iluminacion":-0.20},"alegria":1},
+  "aislamiento":  {"nombre":"Mejora térmica de viviendas","niveles":3,"costoFijo":600,"costoHab":0.07,"desbloqueoPob":7000,"efecto":{"climatizacion":-0.13},"alegria":1.5},
+  "bombasCalor":  {"nombre":"Bombas de calor","niveles":2,"costoFijo":900,"costoHab":0.06,"desbloqueoPob":12000,"efecto":{"climatizacion":-0.12},"alegria":1},
+  "equipos":      {"nombre":"Electrodomésticos eficientes","niveles":2,"costoFijo":400,"costoHab":0.04,"desbloqueoPob":7000,"efecto":{"equipos":-0.13},"alegria":0.5},
+  "industria":    {"nombre":"Industria eficiente","niveles":2,"costoFijo":900,"costoHab":0.05,"desbloqueoPob":15000,"efecto":{"industria":-0.12},"alegria":0},
+  "autosElec":    {"nombre":"Autos eléctricos","niveles":3,"costoFijo":1000,"costoHab":0.08,"desbloqueoPob":15000,"efecto":{"electrificacion":0.30},"alegria":1},
+  "transporte":   {"nombre":"Transporte público y ciclovías","niveles":3,"costoFijo":800,"costoHab":0.06,"desbloqueoPob":8000,"efecto":{"transporte":-0.12},"alegria":2},
+  "redIntel":     {"nombre":"Red inteligente","niveles":2,"costoFijo":1200,"costoHab":0.04,"desbloqueoPob":15000,"efecto":{"perdidas":-0.02,"recortePunta":0.06},"alegria":0},
+  "techosSolares":{"nombre":"Techos solares","niveles":3,"costoFijo":700,"costoHab":0.09,"desbloqueoPob":10000,"efecto":{"kwpHab":0.15},"alegria":1},
+  "filtros":      {"nombre":"Filtros en chimeneas","niveles":2,"costoFijo":900,"costoHab":0.02,"desbloqueoPob":7000,"efecto":{"aireCentrales":-0.30},"alegria":0.5},
+  "parques":      {"nombre":"Parques y reforestación","niveles":3,"costoFijo":500,"costoHab":0.04,"desbloqueoPob":0,"efecto":{"entorno":3},"alegria":2.5},
+  "captura":      {"nombre":"Captura de carbono","niveles":1,"costoFijo":6000,"costoHab":0.10,"desbloqueoPob":50000,"efecto":{"co2Fosil":-0.85,"penalizacionFosil":0.20},"alegria":0}
+}

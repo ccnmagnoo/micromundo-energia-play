@@ -1,0 +1,340 @@
+{
+  "centrales": {
+    "carbon": {
+      "lema": "La energía firme más barata",
+      "pro": "Produce de día y de noche, con cualquier clima.",
+      "contra": "Ensucia el aire y molesta más cada año."
+    },
+    "diesel": {
+      "lema": "Listo en un día",
+      "pro": "Resuelve una emergencia al instante.",
+      "contra": "Su combustible se lleva casi todo el ingreso."
+    },
+    "solar": {
+      "lema": "Limpia, aceptada y cada año más barata",
+      "pro": "Sin humo ni combustible. En el desierto rinde 15 % más.",
+      "contra": "No produce de noche ni con cielo nublado."
+    },
+    "eolica": {
+      "lema": "Buena energía por crédito",
+      "pro": "Puede producir de noche. Rinde más en las colinas.",
+      "contra": "Hay días de calma, y algo de ruido."
+    },
+    "bateria": {
+      "lema": "Mueve el sol a la noche",
+      "pro": "Guarda lo que sobra y lo entrega al instante.",
+      "contra": "No genera energía y solo guarda 4 horas."
+    },
+    "ciclo": {
+      "lema": "El puente de la transición",
+      "pro": "Contamina menos que el carbón y sigue la demanda.",
+      "contra": "Paga gas e impuesto al CO₂."
+    },
+    "biomasa": {
+      "lema": "Respaldo firme y temprano",
+      "pro": "Produce a toda hora con poco CO₂.",
+      "contra": "Usa suelo agrícola y ensucia algo el aire."
+    },
+    "eolicaMarina": {
+      "lema": "Viento lejos de las casas",
+      "pro": "Rinde más que en tierra y casi no molesta.",
+      "contra": "Pide una inversión alta."
+    },
+    "hidro": {
+      "lema": "Guarda agua y responde al instante",
+      "pro": "Cubre la hora punta con su reserva.",
+      "contra": "Inunda terreno y sufre con la sequía."
+    },
+    "undimotriz": {
+      "lema": "La energía de las olas",
+      "pro": "Casi sin rechazo, y sigue cuando el viento amaina.",
+      "contra": "Entrega poca potencia por unidad."
+    },
+    "csp": {
+      "lema": "Sol de día, calor de noche",
+      "pro": "Guarda 8 horas de calor para la noche.",
+      "contra": "Necesita sol directo y mucho desierto."
+    },
+    "geotermia": {
+      "lema": "Limpia y constante",
+      "pro": "Produce día y noche, con cualquier clima.",
+      "contra": "Solo hay dos sitios en el mapa."
+    },
+    "nuclear": {
+      "lema": "Mucha energía en poco terreno",
+      "pro": "Sostiene a una ciudad grande casi sin CO₂.",
+      "contra": "Es cara, tarda 30 días y genera temor."
+    },
+    "bombeo": {
+      "lema": "La batería de la montaña",
+      "pro": "Guarda 240 MWh, seis veces una batería.",
+      "contra": "Solo hay dos sitios, y altera el entorno."
+    }
+  },
+  "mejoras": {
+    "led": {
+      "lema": "La iluminación gasta menos",
+      "pro": "Baja 20 puntos el consumo de iluminación por nivel."
+    },
+    "parques": {
+      "lema": "Más árboles y aire",
+      "pro": "Sube el entorno y la alegría en cada nivel."
+    },
+    "aislamiento": {
+      "lema": "Casas que guardan el calor",
+      "pro": "Baja 13 puntos la climatización por nivel."
+    },
+    "bombasCalor": {
+      "lema": "Calefacción eficiente",
+      "pro": "Baja 12 puntos la climatización por nivel."
+    },
+    "equipos": {
+      "lema": "Aparatos que gastan menos",
+      "pro": "Baja 13 puntos el consumo de equipos por nivel."
+    },
+    "industria": {
+      "lema": "Procesos que rinden más",
+      "pro": "Baja 12 puntos el consumo industrial por nivel."
+    },
+    "autosElec": {
+      "lema": "Baja el consumo total, sube la demanda eléctrica",
+      "pro": "Mejora el aire: 30 % más del transporte deja el combustible.",
+      "contra": "Esa energía sale de tu red. Con carbón, el beneficio es mucho menor."
+    },
+    "transporte": {
+      "lema": "Menos autos, más ciudad",
+      "pro": "Baja 12 puntos la energía del transporte por nivel."
+    },
+    "redIntel": {
+      "lema": "La punta se aplana",
+      "pro": "Pierde menos energía y reparte mejor el consumo del día."
+    },
+    "techosSolares": {
+      "lema": "Paneles sin ocupar terreno",
+      "pro": "Suma 0,15 kW solares por habitante en cada nivel.",
+      "contra": "Como toda la solar, no produce de noche ni nublado."
+    },
+    "filtros": {
+      "lema": "Chimeneas más limpias",
+      "pro": "Quita 30 puntos del aire sucio de las centrales.",
+      "contra": "No reduce el CO₂."
+    },
+    "captura": {
+      "lema": "Atrapa el CO₂ fósil",
+      "pro": "Quita 85 % del CO₂ de carbón, diésel y gas.",
+      "contra": "Esas centrales pierden 20 % de su potencia."
+    }
+  },
+  "fuentes": {
+    "eolica": "Viento",
+    "solar": "Sol",
+    "agua": "Agua y olas",
+    "firme": "Base limpia",
+    "reserva": "Reservas",
+    "gas": "Gas y respaldo",
+    "carbon": "Carbón",
+    "diesel": "Diésel",
+    "falta": "Apagón"
+  },
+  "cielo": {
+    "despejado": "Despejado",
+    "parcial": "Parcial",
+    "nublado": "Nublado",
+    "lluvia": "Lluvia",
+    "tormenta": "Tormenta",
+    "nieve": "Nieve"
+  },
+  "estacion": {
+    "verano": "Verano",
+    "otoño": "Otoño",
+    "invierno": "Invierno",
+    "primavera": "Primavera"
+  },
+  "motivos": {
+    "catalogo": "No está disponible.",
+    "poblacion": "La ciudad todavía es muy pequeña.",
+    "maximo": "Ya llegaste al máximo.",
+    "dinero": "No alcanza el dinero.",
+    "fuera": "Se sale del mapa.",
+    "ocupado": "Aquí ya hay una central.",
+    "ciudad": "Este suelo es de la ciudad.",
+    "terreno": "El terreno no sirve para esta central.",
+    "pendiente": "El suelo es demasiado inclinado.",
+    "sitio": "Solo cabe en los sitios marcados.",
+    "reservado": "Este lugar se reserva para embalse, geotermia o bombeo.",
+    "agua": "Tiene que estar cerca del mar o del río.",
+    "credito": "Supera el préstamo máximo."
+  },
+  "terreno": {
+    "llano": "Suelo plano",
+    "loma o llano ventoso": "Mejor en colinas",
+    "agrícola": "Cultivos",
+    "mar": "Mar",
+    "costa": "Mar, cerca de la orilla",
+    "costa o río": "Junto al mar o al río",
+    "llano árido": "Desierto",
+    "río": "3 sitios del río",
+    "zona termal": "2 zonas termales",
+    "montaña": "2 sitios de montaña"
+  },
+  "avisos": {
+    "nublado": "Cielo cubierto: la solar marca 0 MW hasta que despeje.",
+    "calma": "Casi no hay viento: la eólica está detenida.",
+    "corte": "Viento sobre 25 m/s: la eólica se frenó por seguridad.",
+    "apagon": "Hay apagones. Falta potencia en la hora punta.",
+    "lista": "Entró en operación: {n}.",
+    "deuda": "La caja está en rojo. Pagas intereses cada día.",
+    "carbonViejo": "Los vecinos se quejan más del carbón cada año.",
+    "desbloqueo": "Nuevo: {n}",
+    "peligro": "La ciudad está en crisis. Tiempo para corregirlo: {n}.",
+    "metas": "Cumples todas las metas. Mantenlas {n} más para ganar.",
+    "rescate": "La ciudad recibió ayuda. {n}",
+    "sinAyuda": "Se acabó la ayuda. Puedes seguir jugando, sin medalla.",
+    "solo": "Nadie respondió a «{n}» y se tomó la opción sin costo.",
+    "autos": "Con más autos eléctricos, la red entrega más energía cada noche."
+  },
+  "fin": {
+    "victoria": [
+      "Una ciudad que perdura",
+      "Tu ciudad se mantuvo grande, feliz y limpia durante un año completo."
+    ],
+    "quiebra": [
+      "La ciudad quebró",
+      "La deuda superó el límite durante 10 días seguidos."
+    ],
+    "revocatoria": [
+      "La gente pidió tu salida",
+      "La alegría estuvo bajo 15 durante 10 días seguidos."
+    ],
+    "colapso ambiental": [
+      "Colapso ambiental",
+      "El entorno estuvo bajo 20 durante 10 días seguidos."
+    ],
+    "plazo": [
+      "Se acabó el plazo",
+      "Pasaron los 20 años sin cumplir todas las metas a la vez. Puedes seguir jugando sin medalla."
+    ]
+  },
+  "nombres": {},
+  "interfaz": {
+    "alegria": "Alegría",
+    "entorno": "Entorno",
+    "impuesto": "Impuesto al CO₂",
+    "rechazo": "Rechazo vecinal"
+  },
+  "eventos": {
+    "calor": {
+      "titulo": "Ola de calor",
+      "texto": "La climatización sube 30 % durante 3 días.",
+      "a": "Campaña de ahorro",
+      "aSub": "el alza queda en 10 %",
+      "b": "Usar reservas",
+      "bSub": "sin costo"
+    },
+    "sequia": {
+      "titulo": "Sequía",
+      "texto": "Durante 12 días los embalses reciben un tercio del agua.",
+      "a": "Guardar agua",
+      "aSub": "embalses a media potencia",
+      "b": "Comprar respaldo",
+      "bSub": "cubre hasta 15 % de la demanda, con gas"
+    },
+    "combustible": {
+      "titulo": "Alza de combustibles",
+      "texto": "El combustible cuesta 1,8 veces más durante 12 días.",
+      "a": "Absorber el costo",
+      "aSub": "la tarifa no cambia",
+      "b": "Subir la tarifa 20 %",
+      "bSub": "−5 de alegría"
+    },
+    "temporal": {
+      "titulo": "Temporal",
+      "texto": "El viento frena la eólica por un día y puede cortar la red.",
+      "a": "Reforzar la red",
+      "aSub": "evita los cortes",
+      "b": "Reparar después",
+      "bSub": "6 de cada 10 veces hay cortes y daños"
+    },
+    "protesta": {
+      "titulo": "Protesta vecinal",
+      "texto": "Los vecinos marchan contra una central: {n}. Si la retiras hoy, la protesta termina.",
+      "a": "Compensar a los vecinos",
+      "aSub": "la alegría no baja",
+      "b": "No ceder",
+      "bSub": "−5 de alegría"
+    },
+    "subsidio": {
+      "titulo": "Subsidio verde",
+      "texto": "Esta central baja de precio: {n}.",
+      "a": "Tomarlo ahora",
+      "aSub": "−25 % por 6 días",
+      "b": "Repartirlo en el tiempo",
+      "bSub": "−15 % por 12 días"
+    }
+  },
+  "guia": {
+    "saltar": "Saltar",
+    "seguir": "Seguir",
+    "jugar": "¡A jugar!",
+    "diesel": [
+      "El diésel se come tu caja",
+      "Dos generadores mueven la ciudad. El combustible se lleva casi todo el ingreso."
+    ],
+    "elegir": [
+      "Elige tu primera central",
+      "Las tres sirven para empezar. Cada una tiene su precio."
+    ],
+    "primeras": {
+      "carbon": "Firme, pero contamina",
+      "solar": "Limpia, solo de día",
+      "eolica": "Limpia, si hay viento"
+    },
+    "colocar": [
+      "Busca dónde ponerla",
+      "Toca la lupa para ver un buen lugar, o elige uno en el mapa. Luego, Construir."
+    ],
+    "obra": [
+      "{n} en obra",
+      "Acelera el tiempo con 4x."
+    ],
+    "espera": [
+      "Ya produce",
+      "Mira cómo cambia con las horas."
+    ],
+    "clima": {
+      "nubes": [
+        "Se nubló: la solar marca 0",
+        "Sin sol no hay energía, y el diésel cubre lo que falta. Arriba está el pronóstico."
+      ],
+      "noche": [
+        "De noche la solar marca 0",
+        "El diésel cubre lo que falta. También se detiene con nubes: arriba está el pronóstico."
+      ],
+      "viento": [
+        "La eólica depende del viento",
+        "Si hay calma se detiene, y el diésel cubre lo que falta. Arriba está el pronóstico."
+      ],
+      "humo": [
+        "Funciona siempre, pero ensucia",
+        "Gastas menos diésel. A cambio, el humo baja el entorno y molesta a los vecinos."
+      ],
+      "firme": [
+        "Funciona a toda hora",
+        "No depende del sol ni del viento, así que gastas menos diésel."
+      ]
+    },
+    "led": [
+      "Gasta menos energía",
+      "Lo que no se usa no hay que producirlo. Compra luces LED en Ciudad."
+    ],
+    "sinCaja": "Las luces LED cuestan {c}. Junta un poco más de dinero y cómpralas en Ciudad.",
+    "baja": [
+      "La demanda bajó {x}",
+      "La ciudad hace lo mismo con menos energía."
+    ],
+    "meta": [
+      "Ahora te toca a ti",
+      "Llena los cuatro anillos y mantenlos un año seguido."
+    ]
+  }
+}

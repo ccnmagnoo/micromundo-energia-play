@@ -1,0 +1,8 @@
+:root { --fondo: #0a3132; --crema: #f6f0e3; --crema2: #ebe2cd; --tinta: #113a38; --tinta2: #45615a; --oro: #f1c967; --oro2: #8a5a12; --mal: #b3261e; --bien: #226b43; --linea: rgba(17,58,56,.16); --titulo: 'Fraunces Variable', Georgia, serif; --texto: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 500 13px/1.45 var(--texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; } ul { list-style: none; } button, input, select { font: inherit; color: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--oro2); outline-offset: 2px; }
+.icono { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.principal { display: inline-block; background: var(--fondo); color: var(--crema); border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; text-decoration: none; text-align: center; } .principal:hover:not(:disabled) { background: #14494a; } .principal:disabled { background: #a9b3a8; color: #33443f; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

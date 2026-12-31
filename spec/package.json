@@ -1,0 +1,16 @@
+{
+  "name": "micromundo-config",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "balance": "node sim/balance.ts",
+    "validar": "node sim/validar.ts",
+    "mapas": "node sim/mapas.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/fraunces/index.css';
+import '@fontsource-variable/manrope/index.css';
+import '../estilos/juego.css';
+import { icono } from '../interfaz/iconos.ts';
+---
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href="/icono.svg" type="image/svg+xml" /><title>Jugar · Micromundo Energía Play</title></head>
+  <body>
+    <main id="lienzo"></main>
+    <p id="cargando" role="status">Armando la maqueta…</p>
+    <header id="barra">
+      <a class="marca" href="/" aria-label="Volver al inicio"><Fragment set:html={icono('rayo')} /></a>
+      <div id="datos"></div>
+      <div id="reloj">
+        <ul id="pronostico" aria-label="Pronóstico"></ul>
+        <div id="fecha"></div>
+        <div class="velocidades" role="group" aria-label="Velocidad">
+          <button data-vel="0" aria-label="Pausa" title="Pausa (espacio)" set:html={icono('pausa')} /><button data-vel="1" title="Tecla 1">1x</button><button data-vel="2" title="Tecla 2">2x</button><button data-vel="4" title="Tecla 3">4x</button>
+        </div>
+      </div>
+    </header>
+    <nav id="menu" aria-label="Construir"><div id="familias" role="group" aria-label="Familias"></div><div id="bandeja"></div></nav>
+    <aside id="ficha" aria-label="Detalle" hidden><button class="cerrar" data-h="cerrar" aria-label="Cerrar" set:html={icono('cerrar')} /><div id="ficha-cuerpo"></div><div id="ficha-pie"></div></aside>
+    <section id="balance" aria-label="Energía del día">
+      <div class="balance-cab"><p id="ahora"></p><button class="solo-abierto" data-h="tabla" aria-expanded="false">Tabla</button><button data-h="balance" aria-expanded="false" aria-label="Ampliar o reducir el gráfico" set:html={icono('abrir')} /></div>
+      <div class="balance-cuerpo"><div class="marco"><div id="grafico" tabindex="0" aria-label="Gráfico por hora; usa las flechas para recorrerlo"></div><div id="detalle" hidden></div></div><div id="leyenda"></div></div>
+      <div id="tabla" hidden></div>
+    </section>
+    <div id="controles" role="group" aria-label="Cámara"><button data-h="mas" aria-label="Acercar" title="Acercar" set:html={icono('mas')} /><button data-h="menos" aria-label="Alejar" title="Alejar" set:html={icono('menos')} /><button data-h="giro-i" aria-label="Girar a la izquierda" title="Q" set:html={icono('girarI')} /><button data-h="giro-d" aria-label="Girar a la derecha" title="E" set:html={icono('girarD')} /><button data-h="sonido" id="boton-sonido" aria-label="Silenciar" title="Sonido (M)" aria-pressed="false" set:html={icono('sonido')} /><button data-h="ajustes" aria-label="Ajustes" title="Ajustes" set:html={icono('ajustes')} /></div>
+    <div id="globo" role="tooltip" hidden></div>
+    <section id="evento" aria-label="Eventos" aria-live="polite" hidden></section>
+    <div id="arriba"><section id="guia" aria-label="Guía" aria-live="polite" hidden></section><div id="avisos" aria-live="polite"></div></div>
+    <dialog id="inicio">
+      <div id="inicio-cuerpo"></div>
+      <div class="partida-guia"><button class="principal" id="con-guia" data-h="guia" autofocus>Empezar con guía</button><button class="secundario" id="sin-guia" data-h="empezar">Sin guía</button></div>
+    </dialog>
+    <dialog id="fin"><div id="fin-cuerpo"></div><div class="botones"><button id="fin-resumen" data-h="resumen" hidden>Ver resumen</button><form method="dialog"><button id="fin-seguir">Seguir en modo libre</button></form><a class="principal" href="/">Nueva partida</a></div></dialog>
+    <dialog id="pregunta"><div id="pregunta-cuerpo"></div></dialog>
+    <dialog id="resumen"><div id="resumen-cuerpo"></div><div class="botones no-imprimir"><button class="principal" data-h="imprimir">Imprimir</button><form method="dialog"><button class="secundario">Cerrar</button></form></div></dialog>
+    <dialog id="ajustes">
+      <h2>Ajustes</h2>
+      <div class="volumenes" role="group" aria-label="Volumen">{([['musica', 'musica', 'Música'], ['ambiente', 'entorno', 'Ambiente'], ['efectos', 'toque', 'Efectos']] as const).map(([k, ic, n]) => <label><Fragment set:html={icono(ic)} /><span>{n}</span><input type="range" min="0" max="100" step="5" data-canal={k} /></label>)}</div>
+      <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Liviana</option></select></label>
+      <label class="marca-caja"><input type="checkbox" id="ciclo" /> Ciclo de día y noche</label>
+      <label class="marca-caja"><input type="checkbox" id="pausar" checked /> Pausar cuando llega un evento</label>
+      <label class="marca-caja" id="fila-cifras"><input type="checkbox" id="cifras" /> Mostrar cifras</label>
+      <button class="secundario" data-h="guia">Repetir la guía</button>
+      <button class="secundario" id="boton-resumen" data-h="resumen">Resumen para la clase</button>
+      <p class="nota"><span id="partida"></span> · Gráficos <b id="motor-grafico"></b></p>
+      <p class="nota">Arrastra o usa WASD para mover, la rueda para acercar, Q y E para girar, espacio para pausar y M para silenciar.</p>
+      <form method="dialog"><button class="principal">Listo</button></form>
+    </dialog>
+    <script>import '../interfaz/juego.ts';</script>
+  </body>
+</html>
