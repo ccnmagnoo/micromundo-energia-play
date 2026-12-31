@@ -1,4 +1,5 @@
 // Modelos de las centrales. Cada tipo es una geometría fundida que se dibuja con instancias.
+import { SenalObra } from './obra.ts';
 import * as THREE from 'three/webgpu';
 import { C, K } from '../sim/datos.ts';
 import { alturas, esFijo, huella, type Mapa, type Sitio } from '../sim/mapa.ts';
@@ -118,7 +119,7 @@ export function apoyo(m: Mapa, tipo: string, s: Sitio) {
 }
 
 export class EscenaCentrales {
-  grupo = new THREE.Group(); private tipos: Record<string, Instancias> = {}; private aspas: Instancias; private humo: Instancias; private obra: Instancias; private giro = new Map<number, number>();
+  grupo = new THREE.Group(); private tipos: Record<string, Instancias> = {}; private aspas: Instancias; private humo: Instancias; private obra: SenalObra; private giro = new Map<number, number>();
   private fantasma = new THREE.Group(); private tipoFantasma = ''; private casillas: Instancias; private marca: Instancias; private aguas: Instancias; private brillos: Instancias; private mBrillo = new THREE.MeshBasicMaterial({ color: '#fff0b0' });
   private vidrios: Instancias; private balizas: Instancias; private chorros: Instancias; private mVidrio = material({ color: '#7fb0c6', emissive: '#ffd27a', emissiveIntensity: 0, roughness: .4 });
   private gris = new THREE.Color('#4a4b4d'); /** Parte de las partículas que se dibujan, según la calidad. */ particulas = 1; private claro = new THREE.Color('#d9d9d2'); private c = new THREE.Color();
@@ -129,7 +130,7 @@ export class EscenaCentrales {
     this.aguas = new Instancias(this.grupo, new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0).toNonIndexed(), material({ color: '#2fa3b0', roughness: .3 }), 8, false); this.brillos = new Instancias(this.grupo, new THREE.IcosahedronGeometry(1, 2), this.mBrillo, 8, false);
     const cubo = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(); this.vidrios = new Instancias(this.grupo, cubo, this.mVidrio, 160, false); this.balizas = new Instancias(this.grupo, new THREE.OctahedronGeometry(.07), new THREE.MeshBasicMaterial({ color: '#ff4a36' }), 160, false); this.chorros = new Instancias(this.grupo, cubo, material({ color: '#e6fbfa', transparent: true, opacity: .8 }), 60, false);
     this.humo = new Instancias(this.grupo, new THREE.IcosahedronGeometry(.3, 1), material({ transparent: true, opacity: .82 }), 1000);
-    this.obra = new Instancias(this.grupo, fundir([caja(1, .04, 1, ACENTO, 0, 1), ...[[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]].map(([x, z]) => caja(.03, 1, .03, ACENTO, x, 0, z))]), mat, 12);
+    this.obra = new SenalObra(this.grupo);
     const losa = new THREE.BoxGeometry(.9, .06, .9).toNonIndexed();
     this.casillas = new Instancias(this.grupo, losa, new THREE.MeshBasicMaterial({ transparent: true, opacity: .75, depthTest: false }), 64, false); this.casillas.malla.renderOrder = 5;
     this.marca = new Instancias(this.grupo, new THREE.BoxGeometry(1, .06, 1).toNonIndexed(), new THREE.MeshBasicMaterial({ color: '#ffb703' }), 40, false);
@@ -143,12 +144,12 @@ export class EscenaCentrales {
     this.aspas.geometria(bajo ? liviano(aspa) : aspa()); this.humo.geometria(new THREE.IcosahedronGeometry(.3, bajo ? 0 : 1), !bajo);
   }
 
-  animar(p: Partida, dt: number, t: number, viento: number, seleccion: number | null, eligiendo: string | null, noche: number) {
+  animar(p: Partida, dt: number, t: number, viento: number, seleccion: number | null, eligiendo: string | null, noche: number, cam: THREE.OrthographicCamera, ancho: number) {
     this.mVidrio.emissiveIntensity = noche * 1.4; const cupo = p.us.length * 3; this.vidrios.empezar(cupo); this.balizas.empezar(cupo); this.chorros.empezar();
     const ahora = p.dia + p.hora / 24, porTipo: Record<string, typeof p.us> = {}; for (const u of p.us) if (u.sitio) (porTipo[u.tipo] ??= []).push(u);
     for (const [k, inst] of Object.entries(this.tipos)) { const l = porTipo[k] ?? []; inst.empezar(l.length); }
     const marco = (a: { x: number; y: number; z: number }, w: number, d: number) => { this.marca.poner(a.x, a.y + .02, a.z - d / 2, w + .1, 1, .1); this.marca.poner(a.x, a.y + .02, a.z + d / 2, w + .1, 1, .1); this.marca.poner(a.x - w / 2, a.y + .02, a.z, .1, 1, d); this.marca.poner(a.x + w / 2, a.y + .02, a.z, .1, 1, d); };
-    this.obra.empezar(p.us.length); this.aguas.empezar(); this.brillos.empezar(); this.aspas.empezar((porTipo.eolica?.length ?? 0) * 3 + (porTipo.eolicaMarina?.length ?? 0) * 2); this.humo.empezar(); this.marca.empezar();
+    this.obra.empezar(p.us.length, dt, cam, ancho); this.aguas.empezar(); this.brillos.empezar(); this.aspas.empezar((porTipo.eolica?.length ?? 0) * 3 + (porTipo.eolicaMarina?.length ?? 0) * 2); this.humo.empezar(); this.marca.empezar();
     for (const u of p.us) {
       if (!u.sitio) continue; const mod = MODELOS[u.tipo]; if (!mod) continue; const a = apoyo(this.m, u.tipo, u.sitio), [w, d] = C[u.tipo]!.huella, lista = p.lista(u);
       const avance = lista ? 1 : Math.max(.08, Math.min(1, (ahora - u.inicioDia) / Math.max(.01, u.listaDia - u.inicioDia)));
@@ -159,7 +160,7 @@ export class EscenaCentrales {
       if (lista) for (const [x, y, z, w, h, d] of mod.vidrio ?? []) this.vidrios.poner(a.x + x, a.y + y, a.z + z, w, h, d);
       if (lista && noche > .35 && Math.sin(t * 2.4 + u.id) > -.2) for (const [x, y, z] of mod.baliza ?? []) this.balizas.poner(a.x + x, a.y + y, a.z + z);
       if (lista && u.prod > .02 * C[u.tipo]!.mw) for (const [x, y, z, e] of mod.chorro ?? []) for (let q = 0; q < 6; q++) { const f = (t * .7 + q / 6) % 1; this.chorros.poner(a.x + x + Math.sin(q * 5) * .04, a.y + y - f * f * 1.1, a.z + z + .12 + f * .5, e * (.8 + f * .2), .16, .1, 0, 0); }
-      if (!lista) this.obra.poner(a.x, a.y, a.z, w - .3, 2.2, d - .3);
+      if (!lista) this.obra.poner(a.x, a.y + .8, a.z);
       if (u.id === seleccion) marco(a, w, d);
       const mw = C[u.tipo]!.mw, uso = lista ? Math.min(1, Math.max(0, u.prod) / mw) : 0;
       if (mod.rotores) {

@@ -50,7 +50,7 @@ export class Mundo {
     const viento = p.tiempo.viento, hora = p.hora + frac; this.terreno.oleaje.value += (.35 + p.tiempo.ola - this.terreno.oleaje.value) * Math.min(1, dt);
     this.clima.animar(p.tiempo.cielo, viento, hora, K.horasSol[p.est]!, dt, this.t, sel.construir ? .16 : this.camara.zoom > 1.6 ? .4 : .88, ciclo && !sel.construir, this.aire.bruma);
     this.aire.animar(p.entorno, dt, this.t, viento, this.clima.noche, ['lluvia', 'tormenta', 'nieve'].includes(p.tiempo.cielo), !!sel.construir, this.camara.zoom);
-    this.ciudad.actualizar(p.pob, f ? f.falta / f.demanda : 0, p.mej); this.ciudad.animar(this.t, p.pob, this.clima.noche); this.centrales.animar(p, dt * (vel ? 1 : .15), this.t, viento, sel.unidad, sel.construir, this.clima.noche);
+    this.ciudad.actualizar(p.pob, f ? f.falta / f.demanda : 0, p.mej); this.ciudad.animar(this.t, p.pob, this.clima.noche); this.centrales.animar(p, dt * (vel ? 1 : .15), this.t, viento, sel.unidad, sel.construir, this.clima.noche, this.camara.cam, this.camara.ancho);
     this.flujos.animar(p, dt, this.t, this.flujo && !sel.construir, sel.unidad, this.camara.cam, this.camara.ancho);
     if (sel.construir && sel.sitio) { const r = revisar(m, sel.construir, sel.sitio); this.centrales.mostrarFantasma(sel.construir, sel.sitio, r.malas); } else this.centrales.mostrarFantasma('', null, []);
     if (!this.clima.sol.shadow.autoUpdate && (this.sombra += dt) > .25) { this.sombra = 0; this.clima.sol.shadow.needsUpdate = true; } // En calidad baja la sombra se rehace cuatro veces por segundo.
