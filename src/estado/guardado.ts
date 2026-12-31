@@ -10,13 +10,15 @@ const accion = z.discriminatedUnion('a', [
   z.object({ a: z.literal('prestar'), monto: z.number().positive() }), z.object({ a: z.literal('pagar'), monto: z.number().positive() }), z.object({ a: z.literal('orden'), orden: z.enum(['limpio', 'barato']) }),
   z.object({ a: z.literal('responder'), n: t, resp: z.enum(['a', 'b']) }), z.object({ a: z.literal('contestar'), opcion: t }), z.object({ a: z.literal('poblar'), hab: z.int().positive() }),
 ]);
-const Guardada = z.object({ version: z.literal(2), semilla: z.int(), dif: z.string(), modo: z.string(), ajuste: z.record(z.string(), z.number()).nullable(), t, registro: z.array(z.object({ t, accion })) });
+const Guardada = z.object({ version: z.literal(2), semilla: z.int(), dif: z.string(), modo: z.string(), ajuste: z.record(z.string(), z.number()).nullable(), ingresos: z.number().positive().optional(), t, registro: z.array(z.object({ t, accion })) });
 export type Guardada = z.infer<typeof Guardada> & { registro: Registro[] };
 
 export function guardar(p: Partida) {
-  const g: Guardada = { version: 2, semilla: p.semilla, dif: p.dif, modo: p.modoId, ajuste: p.ajuste as Record<string, number> | null, t: p.t, registro: p.registro };
+  const g: Guardada = { version: 2, semilla: p.semilla, dif: p.dif, modo: p.modoId, ajuste: p.ajuste as Record<string, number> | null, ingresos: p.ingresosGrado, t: p.t, registro: p.registro };
   try { localStorage.setItem(CLAVE, JSON.stringify(g)); return true; } catch { return false; }
 }
+/** Ingresos con que se jugó una partida guardada. Las de Experto anteriores a la 0.9.7 no lo anotaban y usaban 0,74. */
+export const ingresosDe = (g: { dif: string; ingresos?: number | undefined }) => g.ingresos ?? (g.dif === 'experto' ? .74 : undefined);
 export function leer(): Guardada | null {
   try { const r = Guardada.safeParse(JSON.parse(localStorage.getItem(CLAVE) ?? 'null')); return r.success ? r.data as Guardada : null; } catch { return null; }
 }

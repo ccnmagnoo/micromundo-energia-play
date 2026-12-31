@@ -74,8 +74,8 @@ Falta para las entregas siguientes: capas de información, tres ranuras de guard
 ## Dónde cambiar cosas
 
 - `src/config/*.json`: balance, dificultad, clima y terreno, copiados de la SPEC. Un valor inválido detiene la compilación.
-- `src/config/dificultad.json`: Experto usa ingresos 0,74 y obra 1,07 (la SPEC dice 0,92 y 1,08). Multiplicado por `escalaIngresos`, 0,74 equivale a un 10 % más que antes, en vez del 40 % de los demás grados, para que siga siendo un desafío.
-- `src/config/modos.json`, `escalaIngresos`: 1,4 en general y 2,07 en escolar (antes 1 y 1,15), a pedido de Carlos para que la partida avance más rápido. Con eso, la estrategia de transición gana siempre en `npm run balance`, salvo en Experto, donde gana cerca del 88 % (la SPEC pedía entre 40 % y 70 %).
+- `src/config/dificultad.json`: Experto usa ingresos 0,68 y obra 1,07 (la SPEC dice 0,92 y 1,08). Multiplicado por `escalaIngresos`, 0,68 deja a Experto casi con los ingresos originales, sin el 40 % de los demás grados, para que gane cerca del 60 % de las partidas simuladas. Una partida guardada conserva los ingresos con que empezó.
+- `src/config/modos.json`, `escalaIngresos`: 1,4 en general y 2,07 en escolar (antes 1 y 1,15), a pedido de Carlos para que la partida avance más rápido. Con eso, la estrategia de transición gana siempre en `npm run balance`, salvo en Experto, donde gana cerca del 60 % (la SPEC pide entre 40 % y 70 %).
 - `src/config/reglas.json`: reglas propias del juego: terrenos válidos, sitios fijos, rescate, bono por pregunta, mínimos fósiles.
 - `src/config/eventos.json`: duración, costo y efecto de cada evento. La SPEC fija los efectos principales; los costos de las respuestas y el riesgo del temporal son valores propios.
 - `src/config/preguntas.json`: preguntas del modo escolar.

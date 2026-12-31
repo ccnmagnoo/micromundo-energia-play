@@ -20,11 +20,13 @@ export type Dia = {
 export type Pregunta = { id: string; dia: number; resp: number };
 export type Resultado = { ok: true } | { ok: false; motivo: string };
 export type Opciones = { dif?: string; modo?: string; semilla?: number; mapa?: Mapa | null; ajuste?: Ajuste | null;
+  /** Ingresos del grado con que empezó una partida guardada, por si el balance cambió después. */ ingresos?: number;
   /** Sin eventos ni mínimos técnicos, para comparar con el motor de la SPEC. */ referencia?: boolean };
 const FOSILES = ['carbon', 'diesel', 'ciclo'];
 export const DIAS_ANIO = B.diasEstacion * K.estaciones.length;
 
 export class Partida {
+  readonly ingresosGrado: number;
   dia = 0; hora = 0; dinero: number; pob = B.poblacionInicial; alegria = B.indiceInicial.alegria; entorno = B.indiceInicial.entorno;
   us: Unidad[] = []; mej: Record<string, number> = {}; hist: Dia[] = []; horas: Foto[] = []; registro: Registro[] = [];
   malos = 0; bien = 0; ganoDia = -1; fin: '' | 'quiebra' | 'revocatoria' | 'colapso ambiental' = ''; plazoCumplido = false;
@@ -33,9 +35,9 @@ export class Partida {
   private azar: number; private ids = 1; private diaGen = 0;
   private ac = { D: 0, F: 0, fMax: 0, vert: 0, g: {} as Record<string, number>, co2: 0, aire: 0, comb: 0 };
 
-  constructor({ dif = 'normal', modo = 'general', semilla = 1, mapa = null, ajuste = null, referencia = false }: Opciones = {}) {
-    const m = MOD[modo], b = DIF[dif] && { ...DIF[dif]!, ...ajuste }; if (!m || !b || !m.grados.includes(dif)) throw new Error(`El modo ${modo} no ofrece el grado ${dif}`);
-    this.dif = dif; this.modoId = modo; this.modo = m; this.semilla = semilla; this.mapa = mapa; this.referencia = this.sinEventos = referencia; this.ajuste = ajuste && Object.keys(ajuste).length ? ajuste : null; this.sinMedalla = !!this.ajuste;
+  constructor({ dif = 'normal', modo = 'general', semilla = 1, mapa = null, ajuste = null, ingresos, referencia = false }: Opciones = {}) {
+    const m = MOD[modo], b = DIF[dif] && { ...DIF[dif]!, ...(ingresos === undefined ? null : { ingresos }), ...ajuste }; if (!m || !b || !m.grados.includes(dif)) throw new Error(`El modo ${modo} no ofrece el grado ${dif}`);
+    this.ingresosGrado = b.ingresos; this.dif = dif; this.modoId = modo; this.modo = m; this.semilla = semilla; this.mapa = mapa; this.referencia = this.sinEventos = referencia; this.ajuste = ajuste && Object.keys(ajuste).length ? ajuste : null; this.sinMedalla = !!this.ajuste;
     this.d = { ...b, metaAnio: m.metaAnio ?? b.metaAnio, ingresos: b.ingresos * (referencia ? 1 : m.escalaIngresos), metaLimpia: b.metaLimpia * m.escalaMetaLimpia, metaPoblacion: Math.round(b.metaPoblacion * m.escalaMetaPoblacion) };
     this.dinero = this.d.dineroInicial; this.azar = semilla >>> 0;
     for (const [t, n] of Object.entries(B.centralesIniciales)) for (let k = 0; k < n; k++) {

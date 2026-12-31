@@ -4,7 +4,7 @@ import { aCodigo, deCodigo } from '../sim/ajuste.ts';
 import { buscarSitio, crearMapa, distanciaCiudad, huella, revisar, type Sitio } from '../sim/mapa.ts';
 import { DIAS_ANIO, Partida, repetir, type Accion } from '../sim/motor.ts';
 import { $avisos, $calidad, $ciclo, $cifras, $familia, $pausarEventos, type Familia, $pulso, $sel, $velocidad, avisar, cerrarAviso } from '../estado/almacenes.ts';
-import { borrar, guardar, leer } from '../estado/guardado.ts';
+import { borrar, guardar, ingresosDe, leer } from '../estado/guardado.ts';
 import { FAMILIA, type Familia as Voz } from '../audio/ambiente.ts';
 import type { Efecto } from '../audio/efectos.ts';
 import { Sonido, type Canal } from '../audio/sonido.ts';
@@ -36,7 +36,7 @@ const semilla = previa?.semilla ?? (Math.abs(Math.trunc(Number(q.get('semilla'))
 usarModo(MOD[modo]!.textos); const escolar = MOD[modo]!.textos === 'escolar', A = txt.avisos; document.body.classList.toggle('escolar', escolar); $cifras.set(!escolar);
 function abrir() {
   const op = { semilla, dif, modo, ajuste, mapa: crearMapa(semilla) }; if (!previa) return new Partida(op);
-  const r = repetir(op, previa.registro, previa.t);
+  const antes = ingresosDe(previa), r = repetir(antes === undefined ? op : { ...op, ingresos: antes }, previa.registro, previa.t);
   // Si cambiaron las reglas, las acciones guardadas pueden dejar de valer.
   if (r.registro.length !== previa.registro.length) avisar('Las reglas cambiaron desde que guardaste: algunas compras no se pudieron repetir.', 'alerta'); return r;
 }
