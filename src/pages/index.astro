@@ -17,7 +17,9 @@ const NOMBRES: Record<string, [string, string]> = {
   impuestoCO2Inicial: ['Impuesto al CO₂ inicial', 'cr/t'], impuestoCO2Anual: ['Alza anual del impuesto', 'cr/t'], sensibilidadSocial: ['Sensibilidad social', 'x'], eventosPorAno: ['Eventos por año', ''], pronosticoDias: ['Días de pronóstico', ''],
   interesAnual: ['Interés anual', '%'], deudaMax: ['Deuda máxima', 'cr'], metaAnio: ['Plazo en años', ''], metaPoblacion: ['Meta de población', ''], metaLimpia: ['Meta de energía limpia', '%'], metaIndice: ['Meta de alegría y entorno', ''],
 };
-const lema: Record<string, string> = { relajado: 'Más dinero y clima amable', normal: 'El punto de partida', dificil: 'Menos margen y más eventos', experto: 'Cada decisión cuenta' };
+const lema: Record<string, string> = { relajado: 'Más dinero y clima amable', normal: 'El punto de partida', dificil: 'Más eventos, menos caja', experto: 'Cada decisión cuenta' };
+// El clima empeora con la dificultad, del sol a la tormenta.
+const CLIMA: Record<string, [string, string]> = { relajado: ['despejado', '#a5dc6b'], normal: ['parcial', '#f1c967'], dificil: ['lluvia', '#f5a262'], experto: ['tormenta', '#ff8f80'] };
 const metas = Object.fromEntries(Object.entries(MOD).map(([m, x]) => [m, Object.fromEntries(x.grados.map(g => { const d = DIF[g]!; return [g, `${ent(d.metaPoblacion * x.escalaMetaPoblacion)} habitantes, ${pct(d.metaLimpia * x.escalaMetaLimpia)} de energía limpia y ${d.metaIndice} de alegría y ${m === 'escolar' ? 'naturaleza' : 'entorno'}, en ${x.metaAnio ?? d.metaAnio} años.`]; }))]));
 ---
 <!doctype html>
@@ -32,11 +34,11 @@ const metas = Object.fromEntries(Object.entries(MOD).map(([m, x]) => [m, Object.
       <a id="continuar" class="principal" href="/jugar?continuar=1" hidden>Continuar partida</a>
       <form action="/jugar" method="get">
         <fieldset class="modos"><legend>Modo</legend>
-          <label><input type="radio" name="modo" value="general" checked /><span><b>Público general</b><small>13 años o más. Todas las centrales y cifras.</small></span></label>
-          <label><input type="radio" name="modo" value="escolar" /><span><b>Escolar</b><small>8 a 12 años. Con guía, fichas y preguntas.</small></span></label>
+          <label><input type="radio" name="modo" value="general" checked /><span style="--c:#7cc0f2"><i set:html={icono('gente')} /><b>Público general</b><small>13 años o más. Todas las centrales y cifras.</small></span></label>
+          <label><input type="radio" name="modo" value="escolar" /><span style="--c:#c3a8ff"><i set:html={icono('escuela')} /><b>Escolar</b><small>8 a 12 años. Con guía, fichas y preguntas.</small></span></label>
         </fieldset>
         <fieldset class="grados"><legend>Dificultad</legend>
-          {Object.entries(DIF).map(([k, d]) => <label data-grado={k}><input type="radio" name="dif" value={k} checked={k === 'normal'} /><span><b>{d.nombre}</b><small>{lema[k]}</small></span></label>)}
+          {Object.entries(DIF).map(([k, d]) => <label data-grado={k}><input type="radio" name="dif" value={k} checked={k === 'normal'} /><span style={`--c:${CLIMA[k]![1]}`}><i set:html={icono(CLIMA[k]![0])} /><b>{d.nombre}</b><small>{lema[k]}</small></span></label>)}
         </fieldset>
         <p id="meta" class="fase"></p>
         <details id="personalizar"><summary>Personalizar la partida</summary>
