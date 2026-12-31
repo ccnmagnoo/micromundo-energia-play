@@ -3,6 +3,54 @@
 Juego isométrico 3D de gestión energética. Haz crecer una ciudad y decide con qué energía alimentarla.
 La especificación es el documento «SPEC: Micromundo Energía Play»; sus archivos de apoyo están en `spec/`.
 
+![Una ciudad con energía solar, eólica e hidráulica](capturas/jugar-ciudad.jpg)
+
+## Cómo jugar
+
+**Tu misión:** la ciudad funciona con diésel, que es caro y contamina. Hazla crecer con mejor energía.
+
+**Ganas** si llenas los cuatro anillos de arriba y los mantienes un año completo del juego, sin deuda y antes de que se acabe el plazo: población, alegría, entorno y energía limpia.
+
+### 1. Elige una central
+
+Abajo están las centrales. Las convencionales funcionan a toda hora, pero la mayoría contamina. Las renovables son limpias, pero varias dependen del sol, el viento o el agua. Las que tienen candado se abren cuando crece la ciudad.
+
+![Elegir la primera central: carbón, solar o eólica](capturas/jugar-elegir.jpg)
+
+### 2. Ponla en el mapa
+
+Toca la lupa para ver un buen lugar, o elige uno tú. Los tres recuadros muestran cómo cambiarían tu dinero, la alegría y el entorno. Si te convence, toca **Construir**.
+
+![Ficha de la central solar antes de construirla](capturas/jugar-construir.jpg)
+
+### 3. Deja pasar el tiempo
+
+Usa 1x, 2x o 4x. El gráfico de abajo a la izquierda compara la energía que pide la ciudad con la que produces. Si falta, hay apagones y baja la alegría.
+
+### 4. Cuida la ciudad
+
+- **Mezcla fuentes.** De noche no hay sol, y a veces no hay viento. Las baterías guardan lo que sobra.
+- **Gasta menos.** En **Ciudad** hay mejoras, como las luces LED, que bajan el consumo.
+- **Mira el humo.** Si contaminas mucho, el pasto se seca, el agua se enturbia y la gente se molesta.
+- **No te endeudes de más.** Mucha deuda, poca alegría o un entorno muy dañado durante 10 días seguidos terminan la partida. En el modo escolar llega ayuda.
+
+![La misma ciudad con el entorno sano y con el entorno dañado](capturas/contaminacion.png)
+
+### Controles
+
+| Acción | Computador | Teléfono |
+|---|---|---|
+| Mover el mapa | Arrastrar o WASD | Arrastrar con un dedo |
+| Acercar | Rueda | Pellizcar |
+| Girar | Q y E | Girar con dos dedos |
+| Construir | Clic en el mapa; Esc cancela | Tocar el lugar y luego **Construir** |
+| Pausa y velocidad | Espacio; 1, 2 y 3 | Botones de arriba |
+| Silenciar | M | Botón de sonido |
+
+La primera vez, una guía te acompaña paso a paso. Puedes repetirla desde Ajustes.
+
+<img src="capturas/jugar-telefono.jpg" alt="El juego en un teléfono, en modo escolar" width="280" />
+
 ## Ejecutar
 
 Necesita Node 22.23.4 o superior.
