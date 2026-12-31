@@ -8,7 +8,7 @@ const sitio = z.object({ i: z.int(), j: z.int() }).nullable(), t = z.int().min(0
 const accion = z.discriminatedUnion('a', [
   z.object({ a: z.literal('construir'), tipo: z.string(), sitio }), z.object({ a: z.literal('mejorar'), tipo: z.string() }), z.object({ a: z.literal('retirar'), id: z.int() }),
   z.object({ a: z.literal('prestar'), monto: z.number().positive() }), z.object({ a: z.literal('pagar'), monto: z.number().positive() }), z.object({ a: z.literal('orden'), orden: z.enum(['limpio', 'barato']) }),
-  z.object({ a: z.literal('responder'), n: t, resp: z.enum(['a', 'b']) }), z.object({ a: z.literal('contestar'), opcion: t }),
+  z.object({ a: z.literal('responder'), n: t, resp: z.enum(['a', 'b']) }), z.object({ a: z.literal('contestar'), opcion: t }), z.object({ a: z.literal('poblar'), hab: z.int().positive() }),
 ]);
 const Guardada = z.object({ version: z.literal(2), semilla: z.int(), dif: z.string(), modo: z.string(), ajuste: z.record(z.string(), z.number()).nullable(), t, registro: z.array(z.object({ t, accion })) });
 export type Guardada = z.infer<typeof Guardada> & { registro: Registro[] };

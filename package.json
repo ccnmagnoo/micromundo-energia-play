@@ -1,6 +1,6 @@
 {
   "name": "micromundo-energia-play",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Juego isométrico 3D de gestión energética: haz crecer una ciudad de forma sostenible",
   "type": "module",

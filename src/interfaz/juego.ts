@@ -1,5 +1,5 @@
 // Punto de entrada del juego: reloj, acciones y conexión entre motor, escena e interfaz.
-import { B, C, DIF, M, MOD, PREGUNTAS } from '../sim/datos.ts';
+import { B, C, DIF, M, MOD, PREGUNTAS, REGLAS } from '../sim/datos.ts';
 import { aCodigo, deCodigo } from '../sim/ajuste.ts';
 import { buscarSitio, crearMapa, distanciaCiudad, huella, revisar, type Sitio } from '../sim/mapa.ts';
 import { DIAS_ANIO, Partida, repetir, type Accion } from '../sim/motor.ts';
@@ -45,8 +45,8 @@ const CHISPA = '<svg class="chispa" viewBox="0 0 40 40" aria-hidden="true"><path
 const guia = new Guia(p); let pasoVisto: Paso | null = null;
 const listas = new Set(p.us.filter(u => p.lista(u)).map(u => u.id)), catalogo = [...Object.keys(C).filter(t => p.enCatalogo(t)), ...Object.keys(M).filter(k => p.mejoraEnCatalogo(k))], abiertas = new Set(catalogo.filter(t => p.pob >= p.desbloqueo(t))); let finVisto = false, plazoVisto = p.plazoCumplido, victoriaVista = p.ganoDia >= 0, fallosSeguidos = 0, rescates = p.rescates, sinAyuda = p.sinMedalla, eventosVistos = p.eventos.length, volver: 0 | 1 | 2 | 4 = 0;
 
-const sonido = new Sonido(semilla), SUENA: Partial<Record<Accion['a'], Efecto>> = { construir: 'construir', mejorar: 'mejora', retirar: 'retirar', prestar: 'moneda', pagar: 'moneda' };
-function hacer(a: Accion) { const r = p.aplicar(a); sonido.efecto(!r.ok ? 'error' : a.a === 'contestar' ? a.opcion === PREGUNTAS[p.preguntas.at(-1)!.id]!.correcta ? 'acierto' : 'fallo' : SUENA[a.a] ?? 'clic'); if (r.ok) { guardar(p); $pulso.set($pulso.get() + 1); } else avisar((txt.motivos as Record<string, string>)[r.motivo] ?? r.motivo, 'alerta'); return r.ok; }
+const sonido = new Sonido(semilla), SUENA: Partial<Record<Accion['a'], Efecto>> = { construir: 'construir', mejorar: 'mejora', retirar: 'retirar', prestar: 'moneda', pagar: 'moneda', poblar: 'moneda' };
+function hacer(a: Accion) { const r = p.aplicar(a); sonido.efecto(!r.ok ? 'error' : a.a === 'contestar' ? a.opcion === PREGUNTAS[p.preguntas.at(-1)!.id]!.correcta ? 'acierto' : 'fallo' : SUENA[a.a] ?? 'clic'); if (r.ok) { guardar(p); $pulso.set($pulso.get() + 1); } else avisar(((txt.motivos as Record<string, string>)[r.motivo] ?? r.motivo).replace('{n}', ent(REGLAS.poblar.alegriaMinima)), 'alerta'); return r.ok; }
 const dias = (n: number) => n === 1 ? '1 día' : `${n} días`;
 function alPasarHora() {
   const f = p.horas.at(-1)!;
@@ -69,7 +69,7 @@ function mostrarFin(clave: keyof typeof txt.fin) {
 }
 function revisarFin() { if (p.fin && !finVisto) { finVisto = true; mostrarFin(p.fin); } else if (p.ganoDia >= 0 && !victoriaVista) { victoriaVista = true; plazoVisto = true; mostrarFin('victoria'); } else if (p.plazoCumplido && !plazoVisto) { plazoVisto = true; mostrarFin('plazo'); } }
 
-function pintarTodo() { const s = $sel.get(); pintarBarra(p); pintarMenu(p, s.q === 'construir' ? s.tipo : s.q === 'mejora' ? `m:${s.tipo}` : ''); pintarFicha(p, s); pintarBalance(p); pintarEvento(p); pintarGuia(p, guia, s, escolar ? CHISPA : ''); seguirGlobo(); }
+function pintarTodo() { const s = $sel.get(); pintarBarra(p); pintarMenu(p, s.q === 'construir' ? s.tipo : s.q === 'mejora' ? `m:${s.tipo}` : s.q === 'poblar' ? 'vecinos' : ''); pintarFicha(p, s); pintarBalance(p); pintarEvento(p); pintarGuia(p, guia, s, escolar ? CHISPA : ''); seguirGlobo(); }
 /** Lleva la guía al paso que corresponde. Los pasos de lectura detienen el reloj. */
 function guiar() {
   if (!guia.activa && !pasoVisto) return; guia.revisar($sel.get().q === 'construir'); if (guia.paso === pasoVisto) return; const antes = pasoVisto; pasoVisto = guia.paso;
@@ -105,11 +105,13 @@ function construir() { const s = $sel.get(); if (s.q !== 'construir' || !s.sitio
 
 document.addEventListener('click', e => {
   const b = (e.target as HTMLElement).closest('button'); if (!b) return; const d = b.dataset, s = $sel.get();
-  if (d.central || d.mejora) sonido.efecto('elegir'); else if (!d.responder && !d.opcion && !d.prestar && !d.pagar && !d.orden && !['construir', 'mejorar', 'retirar', 'sonido'].includes(d.h ?? '')) sonido.efecto('clic');
+  if (d.central || d.mejora) sonido.efecto('elegir'); else if (!d.responder && !d.opcion && !d.prestar && !d.pagar && !d.orden && !['construir', 'mejorar', 'retirar', 'sonido', 'poblar'].includes(d.h ?? '')) sonido.efecto('clic');
   if (d.familia) { $familia.set(d.familia as Familia); $('#bandeja').scrollLeft = 0; return; }
   if (d.responder) { if (hacer({ a: 'responder', n: +d.n!, resp: d.responder as 'a' | 'b' })) seguir(); }
   else if (d.opcion) { if (hacer({ a: 'contestar', opcion: +d.opcion })) pintarPregunta(p); } else if (d.ver) { const u = p.us.find(u => u.id === +d.ver!); if (u) { $sel.set({ q: 'unidad', id: u.id }); if (u.sitio) mundo?.irA(u.sitio); } }
   else if (d.prestar) hacer({ a: 'prestar', monto: +d.prestar }); else if (d.pagar) hacer({ a: 'pagar', monto: +d.pagar }); else if (d.orden) hacer({ a: 'orden', orden: d.orden as 'limpio' | 'barato' });
+  else if (d.hab) $sel.set({ q: 'poblar', hab: +d.hab }); else if (d.h === 'vecinos') $sel.set(s.q === 'poblar' ? { q: 'nada' } : { q: 'poblar', hab: REGLAS.poblar.opciones[0]!.hab });
+  else if (d.h === 'poblar' && s.q === 'poblar') { if (hacer({ a: 'poblar', hab: s.hab })) avisar(A.vecinos.replace('{n}', ent(s.hab)), 'bien'); }
   else if (d.h === 'finanzas') $sel.set(s.q === 'finanzas' ? { q: 'nada' } : { q: 'finanzas' }); else if (d.h === 'cerrar-pregunta') { ($('#pregunta') as unknown as HTMLDialogElement).close(); seguir(); }
   else if (d.h === 'resumen') { pintarResumen(p); $velocidad.set(0); ($('#ajustes') as unknown as HTMLDialogElement).close(); abrirDialogo('#resumen'); } else if (d.h === 'imprimir') print();
   else if (d.central) { $sel.set(s.q === 'construir' && s.tipo === d.central ? { q: 'nada' } : { q: 'construir', tipo: d.central, sitio: null }); }

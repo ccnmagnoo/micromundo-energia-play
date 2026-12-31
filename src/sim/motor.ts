@@ -9,7 +9,7 @@ import { elegirPregunta } from './preguntas.ts';
 import { buscarSitio, distanciaCiudad, fraccionTerreno, huella, revisar, type Mapa, type Sitio } from './mapa.ts';
 
 export type Accion = { a: 'construir'; tipo: string; sitio: Sitio | null } | { a: 'mejorar'; tipo: string } | { a: 'retirar'; id: number }
-  | { a: 'prestar'; monto: number } | { a: 'pagar'; monto: number } | { a: 'orden'; orden: Orden } | { a: 'responder'; n: number; resp: Respuesta } | { a: 'contestar'; opcion: number };
+  | { a: 'prestar'; monto: number } | { a: 'pagar'; monto: number } | { a: 'orden'; orden: Orden } | { a: 'responder'; n: number; resp: Respuesta } | { a: 'contestar'; opcion: number } | { a: 'poblar'; hab: number };
 export type Registro = { t: number; accion: Accion };
 export type Foto = Hora & Tiempo & { dia: number; hora: number; sol: number; vientoHora: number };
 export type Dia = {
@@ -82,6 +82,18 @@ export class Partida {
     return this.dinero >= this.costoMej(k) ? { ok: true } : { ok: false, motivo: 'dinero' };
   }
 
+  /** Precio y molestias inmediatas de traer vecinos. El precio sube con la ciudad; en una ciudad grande, el mismo grupo se nota menos. */
+  costoPoblar(hab: number) {
+    const o = REGLAS.poblar.opciones.find(o => o.hab === hab), peso = Math.min(1.2, Math.sqrt(B.poblacionInicial / this.pob));
+    return o ? { precio: o.precio * (.75 + this.pob / (4 * B.poblacionInicial)) * this.d.capex, alegria: o.alegria * peso, entorno: o.entorno * peso } : null;
+  }
+  puedePoblar(hab: number): Resultado {
+    const c = this.costoPoblar(hab); if (!c) return { ok: false, motivo: 'catalogo' };
+    if (this.pob + hab > B.poblacionMax) return { ok: false, motivo: 'maximo' };
+    if (this.alegria < REGLAS.poblar.alegriaMinima) return { ok: false, motivo: 'animo' };
+    return this.dinero >= c.precio ? { ok: true } : { ok: false, motivo: 'dinero' };
+  }
+
   // --- acciones
   aplicar(accion: Accion): Resultado {
     const t = this.t; let r: Resultado = { ok: true };
@@ -94,6 +106,9 @@ export class Partida {
     } else if (accion.a === 'mejorar') {
       r = this.puedeMejorar(accion.tipo);
       if (r.ok) { this.dinero -= this.costoMej(accion.tipo); this.mej[accion.tipo] = this.n(accion.tipo) + 1; }
+    } else if (accion.a === 'poblar') {
+      r = this.puedePoblar(accion.hab);
+      if (r.ok) { const c = this.costoPoblar(accion.hab)!; this.dinero -= c.precio; this.pob += accion.hab; this.alegria = Math.max(0, this.alegria - c.alegria); this.entorno = Math.max(0, this.entorno - c.entorno); }
     } else if (accion.a === 'retirar') {
       const k = this.us.findIndex(u => u.id === accion.id);
       if (k < 0) r = { ok: false, motivo: 'catalogo' };

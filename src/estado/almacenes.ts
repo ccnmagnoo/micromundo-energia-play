@@ -2,7 +2,7 @@ import { atom } from 'nanostores';
 import type { Sitio } from '../sim/mapa.ts';
 import type { Calidad } from '../escena/posproceso.ts';
 
-export type Seleccion = { q: 'nada' } | { q: 'construir'; tipo: string; sitio: Sitio | null } | { q: 'unidad'; id: number } | { q: 'mejora'; tipo: string } | { q: 'finanzas' };
+export type Seleccion = { q: 'nada' } | { q: 'construir'; tipo: string; sitio: Sitio | null } | { q: 'unidad'; id: number } | { q: 'mejora'; tipo: string } | { q: 'finanzas' } | { q: 'poblar'; hab: number };
 export const $sel = atom<Seleccion>({ q: 'nada' });
 export type Familia = 'convencional' | 'renovable' | 'almacenar' | 'mejoras';
 /** Familia abierta en el muelle de construcción. */

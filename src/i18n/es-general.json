@@ -163,8 +163,10 @@
     "sitio": "Solo cabe en los sitios marcados.",
     "reservado": "Este lugar se reserva para embalse, geotermia o bombeo.",
     "agua": "Tiene que estar cerca del mar o del río.",
-    "credito": "Supera el préstamo máximo."
+    "credito": "Supera el préstamo máximo.",
+    "animo": "Nadie quiere mudarse aquí. Sube la alegría a {n}."
   },
+  "poblar": "Llegan de una vez y falta espacio: bajan la alegría y el entorno. Se recuperan con los días si la ciudad está bien, pero el consumo y el transporte quedan más altos. En una ciudad grande se nota menos, y cuesta más.",
   "terreno": {
     "llano": "Suelo plano",
     "loma o llano ventoso": "Mejor en colinas",
@@ -178,6 +180,7 @@
     "montaña": "2 sitios de montaña"
   },
   "avisos": {
+    "vecinos": "Llegaron {n} vecinos. La ciudad está más apretada.",
     "nublado": "Cielo cubierto: la solar marca 0 MW hasta que despeje.",
     "calma": "Casi no hay viento: la eólica está detenida.",
     "corte": "Viento sobre 25 m/s: la eólica se frenó por seguridad.",

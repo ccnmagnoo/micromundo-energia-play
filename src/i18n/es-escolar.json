@@ -99,7 +99,9 @@
     "río": "Uno de 3 lugares del río",
     "zona termal": "Uno de 2 lugares con vapor"
   },
+  "poblar": "Con más vecinos hay menos espacio, más autos y más basura. Por eso bajan la alegría y la naturaleza. Luego se recuperan de a poco, pero la ciudad pedirá más energía.",
   "motivos": {
+    "animo": "Nadie quiere mudarse aquí. Primero sube la alegría.",
     "poblacion": "Tu ciudad todavía es pequeña para esto.",
     "maximo": "Ya tienes todas las que se puede.",
     "dinero": "Te falta dinero.",
@@ -108,6 +110,7 @@
     "reservado": "Este lugar se guarda para otra central."
   },
   "avisos": {
+    "vecinos": "¡Llegaron {n} vecinos! Ahora hay menos espacio.",
     "nublado": "¡Está nublado! Los paneles solares marcan 0 hasta que salga el sol.",
     "calma": "No hay viento. Los aerogeneradores están quietos.",
     "corte": "¡Mucho viento! Los aerogeneradores se frenan para no romperse.",

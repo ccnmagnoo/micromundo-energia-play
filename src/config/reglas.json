@@ -22,5 +22,13 @@
   "costoAlmacenMWh": 0.3,
   "prestamoPaso": 500,
   "rescate": { "dinero": 1500, "alegria": 45 },
-  "bonoPregunta": 150
+  "bonoPregunta": 150,
+  "poblar": {
+    "alegriaMinima": 40,
+    "opciones": [
+      { "hab": 250, "precio": 450, "alegria": 2, "entorno": 1 },
+      { "hab": 500, "precio": 850, "alegria": 4, "entorno": 2 },
+      { "hab": 1000, "precio": 1600, "alegria": 9, "entorno": 5 }
+    ]
+  }
 }

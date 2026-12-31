@@ -25,7 +25,7 @@ Toca la lupa para ver un buen lugar, o elige uno tú. Los tres recuadros muestra
 
 ### 3. Deja pasar el tiempo
 
-Usa 1x, 2x o 4x. Las líneas de puntos muestran qué centrales están alimentando la ciudad en ese momento. El gráfico de abajo a la izquierda compara la energía que pide la ciudad con la que produces. Si falta, hay apagones y baja la alegría.
+Usa 1x, 2x o 4x. Las líneas de puntos muestran qué centrales están alimentando la ciudad en ese momento. Si quieres crecer más rápido, toca la población y trae 250, 500 o 1.000 vecinos: cuesta dinero, alegría y entorno. El gráfico de abajo a la izquierda compara la energía que pide la ciudad con la que produces. Si falta, hay apagones y baja la alegría.
 
 ### 4. Cuida la ciudad
 
@@ -85,6 +85,7 @@ Falta para las entregas siguientes: capas de información, tres ranuras de guard
 - `src/audio/`: `musica.ts` (acordes, melodía y población desde la que entra cada instrumento), `ambiente.ts` (fondo y centrales), `efectos.ts` (acciones y avisos) y `sonido.ts` (mezcla y volúmenes).
 - `src/escena/aire.ts`: lo que cambia con el entorno. `danos` fija los umbrales (bruma y pasto de 50 a 20, árboles y agua desde 40, aves con buen aire).
 - `src/escena/centrales.ts` y `src/escena/edificios.ts`: modelos de centrales y ciudad, hechos por código. Por eso no hay archivos glTF, que es lo que pide la SPEC. Cada central tiene un máximo de 3.000 triángulos, que revisa `tests/aire.test.ts`.
+- `src/config/reglas.json`, `poblar`: precio y efecto en la alegría y el entorno de traer 250, 500 o 1.000 vecinos (valores para una ciudad de 5.000 habitantes). `npm run balance` compara partidas con y sin esta opción.
 - `src/escena/flujos.ts`: líneas de puntos desde cada central que entrega energía en esa hora hasta la ciudad, con el color de su fuente. El tamaño sigue a los MW, y en una batería que se carga van en sentido contrario. Se apagan en Ajustes.
 - `src/estado/calidad.ts`: calidad automática. Teléfonos y tabletas parten en Liviana; el resto, en Alta, y baja un nivel si el juego va lento. La versión liviana usa modelos simples (`liviano` y `esencial` en `src/escena/base.ts`), sin oclusión ambiental.
 - `src/estado/guia.ts` y `src/interfaz/guia.ts`: guía inicial. Los pasos se deducen del estado de la partida; lo que toca hacer se resalta con `data-guia` en la página. Si no se pide un mapa, la primera partida usa uno cuyo primer día nublado llega al cuarto día.

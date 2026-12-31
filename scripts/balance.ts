@@ -37,12 +37,16 @@ const bots: Record<string, Bot> = {
     const viejo = p.us.find(u => u.tipo === 'carbon'); if (viejo && suma(p, FIRME) - 20 > punta(p) * 1.05 && (p.hist.at(-1)?.limpia ?? 0) > .6) p.aplicar({ a: 'retirar', id: viejo.id });
   },
 };
+// La misma estrategia trayendo vecinos: con cuidado (sobra caja y ánimo) o apenas se puede.
+const vecinos = (hab: number, animo: number, caja: number): Bot => p => { bots['Transición']!(p); const c = p.costoPoblar(hab)!; if (p.dia > 12 && p.pob < p.d.metaPoblacion && p.alegria - c.alegria > animo && p.entorno - c.entorno > animo && p.dinero > c.precio + caja && suma(p, FIRME) > punta(p) && p.aplicar({ a: 'poblar', hab }).ok) compras.set(p, (compras.get(p) ?? 0) + 1); };
+const compras = new WeakMap<Partida, number>();
+bots['+250 calma'] = vecinos(250, 55, 1200); bots['+1000 calma'] = vecinos(1000, 55, 1200); bots['+1000 ya'] = vecinos(1000, 40, 0);
 const [S = '8', soloModo, soloGrado] = process.argv.slice(2), N = +S;
 for (const modo of Object.keys(MOD)) for (const dif of MOD[modo]!.grados) {
   if ((soloModo && modo !== soloModo) || (soloGrado && dif !== soloGrado)) continue;
   for (const [b, f] of Object.entries(bots)) {
     const ps = Array.from({ length: N }, (_, k) => { const p = new Partida({ semilla: k + 1, mapa: crearMapa(k + 1), dif, modo }); while (p.anio < p.d.metaAnio && !p.fin) { f(p); for (let h = 0; h < 24; h++) p.paso(); } return p; });
     const m = (g: (p: Partida) => number) => ps.reduce((s, p) => s + g(p), 0) / N, g = ps.filter(p => p.ganoDia > 0), fines: Record<string, number> = {}; for (const p of ps) fines[p.fin || 'sigue'] = (fines[p.fin || 'sigue'] ?? 0) + 1;
-    console.log(modo.padEnd(8), dif.padEnd(9), b.padEnd(12), 'gana', `${Math.round(100 * g.length / N)}%`.padStart(4), 'año', g.length ? (g.reduce((s, p) => s + p.ganoDia / 24, 0) / g.length).toFixed(1) : '-', 'pob', Math.round(m(p => p.pob)), 'alegría', m(p => p.alegria).toFixed(0), 'entorno', m(p => p.entorno).toFixed(0), 'limpia', `${(100 * m(p => p.limpiaAnual())).toFixed(0)}%`, 'caja', Math.round(m(p => p.dinero)), 'rescates', m(p => p.rescates).toFixed(1), 'eventos', m(p => p.eventos.length).toFixed(0), JSON.stringify(fines));
+    console.log(modo.padEnd(8), dif.padEnd(9), b.padEnd(12), 'gana', `${Math.round(100 * g.length / N)}%`.padStart(4), 'año', g.length ? (g.reduce((s, p) => s + p.ganoDia / 24, 0) / g.length).toFixed(1) : '-', 'pob', Math.round(m(p => p.pob)), 'alegría', m(p => p.alegria).toFixed(0), 'entorno', m(p => p.entorno).toFixed(0), 'limpia', `${(100 * m(p => p.limpiaAnual())).toFixed(0)}%`, 'caja', Math.round(m(p => p.dinero)), 'compras', Math.round(m(p => compras.get(p) ?? 0)), 'rescates', m(p => p.rescates).toFixed(1), 'eventos', m(p => p.eventos.length).toFixed(0), JSON.stringify(fines));
   }
 }
