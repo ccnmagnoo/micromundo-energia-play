@@ -9,14 +9,15 @@ import { Camara } from './camara.ts';
 import { apoyo, EscenaCentrales } from './centrales.ts';
 import { EscenaClima } from './clima.ts';
 import { Ciudad } from './edificios.ts';
+import { EscenaFlujos } from './flujos.ts';
 import { crearPosproceso, SOMBRA, type Calidad } from './posproceso.ts';
 import { EscenaTerreno } from './terreno.ts';
 
 export class Mundo {
-  escena = new THREE.Scene(); camara: Camara; private terreno: EscenaTerreno; private aire: Aire; private ciudad: Ciudad; private centrales: EscenaCentrales; private clima: EscenaClima; private post!: ReturnType<typeof crearPosproceso>; private despejadas = new Set<number>(); private rayo = new THREE.Raycaster(); private t = 0; private sombra = 0; fps = 0;
+  escena = new THREE.Scene(); camara: Camara; private terreno: EscenaTerreno; private aire: Aire; private ciudad: Ciudad; private centrales: EscenaCentrales; private clima: EscenaClima; private flujos: EscenaFlujos; /** Mostrar las líneas de energía. */ flujo = true; private post!: ReturnType<typeof crearPosproceso>; private despejadas = new Set<number>(); private rayo = new THREE.Raycaster(); private t = 0; private sombra = 0; fps = 0;
   private constructor(private r: THREE.WebGPURenderer, private p: Partida, reducir: boolean) {
-    const m = p.mapa!; this.camara = new Camara(r.domElement, reducir); this.aire = new Aire(m); this.terreno = new EscenaTerreno(m, this.aire); this.ciudad = new Ciudad(m); this.centrales = new EscenaCentrales(m); this.clima = new EscenaClima(this.escena);
-    this.escena.add(this.aire.grupo, this.terreno.grupo, this.ciudad.grupo, this.centrales.grupo); this.camara.centrar((m.ci - m.H) * .35, (m.cj - m.H) * .35 + 2, 1);
+    const m = p.mapa!; this.camara = new Camara(r.domElement, reducir); this.aire = new Aire(m); this.terreno = new EscenaTerreno(m, this.aire); this.ciudad = new Ciudad(m); this.centrales = new EscenaCentrales(m); this.clima = new EscenaClima(this.escena); this.flujos = new EscenaFlujos(m, reducir);
+    this.escena.add(this.aire.grupo, this.terreno.grupo, this.ciudad.grupo, this.centrales.grupo, this.flujos.grupo); this.camara.centrar((m.ci - m.H) * .35, (m.cj - m.H) * .35 + 2, 1);
   }
   static async crear(donde: HTMLElement, p: Partida, calidad: Calidad, reducir: boolean) {
     const r = new THREE.WebGPURenderer({ antialias: true, forceWebGL: new URLSearchParams(location.search).get('webgl') === '1' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.02;
@@ -27,7 +28,7 @@ export class Mundo {
   get noche() { return this.clima.noche; }
   get dibujos() { return this.r.info.render; }
   calidad(c: Calidad) {
-    this.r.setPixelRatio(Math.min(devicePixelRatio, c === 'alta' ? 2 : c === 'media' ? 1.25 : 1.5)); const s = this.clima.sol.shadow, bajo = c === 'baja'; for (const x of [this.aire, this.terreno, this.ciudad, this.centrales, this.clima]) x.aligerar(bajo); s.autoUpdate = !bajo; s.needsUpdate = true; this.sombra = 0; if (!this.post) s.mapSize.set(SOMBRA[c], SOMBRA[c]); /* Cambiar el tamaño después deja a WebGPU con una textura liberada. */ this.centrales.particulas = c === 'alta' ? 1 : c === 'media' ? .6 : .35; this.post?.liberar(); this.post = crearPosproceso(this.r, this.escena, this.camara.cam, c);
+    this.r.setPixelRatio(Math.min(devicePixelRatio, c === 'alta' ? 2 : c === 'media' ? 1.25 : 1.5)); const s = this.clima.sol.shadow, bajo = c === 'baja'; for (const x of [this.aire, this.terreno, this.ciudad, this.centrales, this.clima, this.flujos]) x.aligerar(bajo); s.autoUpdate = !bajo; s.needsUpdate = true; this.sombra = 0; if (!this.post) s.mapSize.set(SOMBRA[c], SOMBRA[c]); /* Cambiar el tamaño después deja a WebGPU con una textura liberada. */ this.centrales.particulas = c === 'alta' ? 1 : c === 'media' ? .6 : .35; this.post?.liberar(); this.post = crearPosproceso(this.r, this.escena, this.camara.cam, c);
   }
   medir(w: number, h: number, margen: { izq: number; der: number; arriba: number; abajo: number }) { if (w !== this.camara.ancho || h !== this.camara.alto) this.r.setSize(w, h); this.camara.medir(w, h, margen); }
   /** Casilla bajo un punto de la pantalla. */
@@ -39,6 +40,8 @@ export class Mundo {
   esquina(tipo: string, s: Sitio): Sitio { if (esFijo(tipo)) { const [a, b] = C[tipo]!.huella, d = (q: Sitio) => Math.hypot(q.i + a / 2 - s.i, q.j + b / 2 - s.j); return this.p.mapa!.fijos[tipo]!.toSorted((x, y) => d(x) - d(y))[0]!; } const [w, d] = C[tipo]!.huella, N = this.p.mapa!.N; return { i: Math.max(0, Math.min(N - w, s.i - Math.floor(w / 2))), j: Math.max(0, Math.min(N - d, s.j - Math.floor(d / 2))) }; }
   /** Punto de la pantalla sobre el techo de una central. */
   pantalla(tipo: string, s: Sitio) { const a = apoyo(this.p.mapa!, tipo, s), v = new THREE.Vector3(a.x, a.y + 1.6, a.z).project(this.camara.cam); return { x: (v.x + 1) / 2 * this.camara.ancho, y: (1 - v.y) / 2 * this.camara.alto }; }
+  /** Posición horizontal de la ciudad en la pantalla. */
+  get ciudadX() { const m = this.p.mapa!; return (new THREE.Vector3(m.ci + .5 - m.H, 1, m.cj + .5 - m.H).project(this.camara.cam).x + 1) / 2 * this.camara.ancho; }
   irA(s: Sitio) { const H = this.p.mapa!.H; this.camara.centrar(s.i - H + 2, s.j - H + 2, Math.max(1.4, this.camara.zoom)); }
 
   cuadro(dt: number, frac: number, vel: number, sel: { construir: string | null; sitio: Sitio | null; unidad: number | null }, ciclo: boolean) {
@@ -48,6 +51,7 @@ export class Mundo {
     this.clima.animar(p.tiempo.cielo, viento, hora, K.horasSol[p.est]!, dt, this.t, sel.construir ? .16 : this.camara.zoom > 1.6 ? .4 : .88, ciclo && !sel.construir, this.aire.bruma);
     this.aire.animar(p.entorno, dt, this.t, viento, this.clima.noche, ['lluvia', 'tormenta', 'nieve'].includes(p.tiempo.cielo), !!sel.construir, this.camara.zoom);
     this.ciudad.actualizar(p.pob, f ? f.falta / f.demanda : 0, p.mej); this.ciudad.animar(this.t, p.pob, this.clima.noche); this.centrales.animar(p, dt * (vel ? 1 : .15), this.t, viento, sel.unidad, sel.construir, this.clima.noche);
+    this.flujos.animar(p, dt, this.t, this.flujo && !sel.construir, sel.unidad, this.camara.cam, this.camara.ancho);
     if (sel.construir && sel.sitio) { const r = revisar(m, sel.construir, sel.sitio); this.centrales.mostrarFantasma(sel.construir, sel.sitio, r.malas); } else this.centrales.mostrarFantasma('', null, []);
     if (!this.clima.sol.shadow.autoUpdate && (this.sombra += dt) > .25) { this.sombra = 0; this.clima.sol.shadow.needsUpdate = true; } // En calidad baja la sombra se rehace cuatro veces por segundo.
     this.camara.animar(dt); this.post.render();

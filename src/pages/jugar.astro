@@ -44,6 +44,7 @@ import { icono } from '../interfaz/iconos.ts';
       <div class="volumenes" role="group" aria-label="Volumen">{([['musica', 'musica', 'Música'], ['ambiente', 'entorno', 'Ambiente'], ['efectos', 'toque', 'Efectos']] as const).map(([k, ic, n]) => <label><Fragment set:html={icono(ic)} /><span>{n}</span><input type="range" min="0" max="100" step="5" data-canal={k} /></label>)}</div>
       <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Liviana</option></select></label>
       <label class="marca-caja"><input type="checkbox" id="ciclo" /> Ciclo de día y noche</label>
+      <label class="marca-caja"><input type="checkbox" id="flujo" checked /> Mostrar de dónde viene la energía</label>
       <label class="marca-caja"><input type="checkbox" id="pausar" checked /> Pausar cuando llega un evento</label>
       <label class="marca-caja" id="fila-cifras"><input type="checkbox" id="cifras" /> Mostrar cifras</label>
       <button class="secundario" data-h="guia">Repetir la guía</button>

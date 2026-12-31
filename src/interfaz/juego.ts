@@ -132,7 +132,8 @@ $<HTMLInputElement>('#pausar').addEventListener('change', e => $pausarEventos.se
 $('#pregunta').addEventListener('cancel', e => { if (p.preguntaAbierta) e.preventDefault(); else seguir(); });
 $<HTMLInputElement>('#ciclo').addEventListener('change', e => $ciclo.set((e.target as HTMLInputElement).checked));
 
-let mundo: Mundo | null = null;
+const FLUJO = 'micromundo-energia-play:flujo'; let mundo: Mundo | null = null;
+$<HTMLInputElement>('#flujo').addEventListener('change', e => { const si = (e.target as HTMLInputElement).checked; if (mundo) mundo.flujo = si; try { localStorage.setItem(FLUJO, si ? '1' : '0'); } catch { /* sin almacenamiento */ } });
 function presentar() {
   const d = p.d, metas = `<ul class="metas"><li style="--c:var(--gente)">${icono('gente')}<b>${ent(d.metaPoblacion)}</b> habitantes</li><li style="--c:var(--limpia)">${icono('rayo')}<b>${pct(d.metaLimpia)}</b> energía limpia</li><li style="--c:var(--alegria)">${icono('alegria')}<b>${d.metaIndice}</b> alegría</li><li style="--c:var(--entorno)">${icono('entorno')}<b>${d.metaIndice}</b> ${txt.interfaz.entorno.toLowerCase()}</li></ul>`;
   $('#inicio-cuerpo').innerHTML = escolar ? `<div class="saludo">${CHISPA}<h2>¡Hola! Soy Chispa</h2></div><p>Tu ciudad usa dos generadores que queman diésel. Son caros y hacen humo. ¿Me ayudas a buscar energía mejor?</p>${metas}<p>Llena los cuatro anillos y mantenlos así un año entero. Tienes ${d.metaAnio} años. ¡Yo te aviso de todo!</p>`
@@ -145,6 +146,7 @@ async function empezar() {
   iniciarBalance(); presentar(); if (reducir) $ciclo.set(false); $<HTMLInputElement>('#ciclo').checked = $ciclo.get(); let c = inicial(tactil, Math.min(innerWidth, innerHeight)); try { const g = localStorage.getItem('micromundo-energia-play:calidad'); if (g === 'alta' || g === 'media' || g === 'baja') { c = g; automatica = false; } } catch { /* sin almacenamiento */ } $calidad.set(c); $<HTMLSelectElement>('#calidad').value = automatica ? 'auto' : c; pintarTodo();
   const lienzo = $('#lienzo');
   try { mundo = await Mundo.crear(lienzo, p, c, reducir); } catch (e) { console.error(e); $('#cargando').textContent = 'Este navegador no pudo iniciar los gráficos 3D. Prueba con una versión reciente de Chrome, Edge o Firefox.'; return; }
+  try { mundo.flujo = $<HTMLInputElement>('#flujo').checked = localStorage.getItem(FLUJO) !== '0'; } catch { /* sin almacenamiento */ }
   const medir = () => { const ancha = innerWidth > 1100, abajo = $('#menu').offsetHeight + (ancha ? 0 : Math.max($('#ficha').offsetHeight, 44) + 8); mundo!.medir(innerWidth, innerHeight, ancha ? { izq: 0, der: 0, arriba: 58, abajo } : { izq: 0, der: 0, arriba: 104, abajo }); }; medir(); $sel.listen(() => { if (innerWidth <= 1100) medir(); }); addEventListener('resize', medir); const el = lienzo.querySelector('canvas')!;
   el.addEventListener('pointermove', e => { const s = $sel.get(); if (s.q !== 'construir' || e.pointerType !== 'mouse' || e.buttons) return; const c = mundo!.casilla(e.clientX, e.clientY); if (!c) return; const x = mundo!.esquina(s.tipo, c); if (x.i !== s.sitio?.i || x.j !== s.sitio?.j) $sel.set({ ...s, sitio: x }); });
   el.addEventListener('pointerup', e => {
@@ -156,7 +158,7 @@ async function empezar() {
   // La ventana de una central la acompaña en el mapa; se corre al otro lado si no cabe.
   const ficha = $('#ficha'), ubicar = () => {
     const s = $sel.get(), u = s.q === 'unidad' ? p.us.find(u => u.id === s.id) : null; if (!u?.sitio || innerWidth <= 1100) { if (ficha.style.left) ficha.style.left = ficha.style.top = ''; return; }
-    const q = mundo!.pantalla(u.tipo, u.sitio), w = ficha.offsetWidth, h = ficha.offsetHeight, izq = q.x + 46 + w > innerWidth - 64; ficha.classList.toggle('a-la-izquierda', izq);
+    const q = mundo!.pantalla(u.tipo, u.sitio), w = ficha.offsetWidth, h = ficha.offsetHeight, izq = q.x + 46 + w > innerWidth - 64 || mundo!.ciudadX > q.x && q.x - 46 - w > 12; /* Del lado contrario a la ciudad, para no tapar su línea de energía. */ ficha.classList.toggle('a-la-izquierda', izq);
     const x = Math.max(12, Math.min(innerWidth - w - 64, izq ? q.x - 46 - w : q.x + 46)), y = Math.max(80, Math.min(innerHeight - h - $('#menu').offsetHeight - 24, q.y - h / 2)); ficha.style.left = `${x.toFixed(0)}px`; ficha.style.top = `${y.toFixed(0)}px`; ficha.style.setProperty('--punta', `${Math.max(18, Math.min(h - 18, q.y - y)).toFixed(0)}px`);
   };
   let antes = performance.now(), ac = 0, oido = 0;
