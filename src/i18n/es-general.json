@@ -223,7 +223,9 @@
     "alegria": "Alegría",
     "entorno": "Entorno",
     "impuesto": "Impuesto al CO₂",
-    "rechazo": "Rechazo vecinal"
+    "rechazo": "Rechazo vecinal",
+    "molestias": "Molestias vecinales",
+    "cortes": "Cortes de energía"
   },
   "eventos": {
     "calor": {

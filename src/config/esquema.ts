@@ -53,6 +53,7 @@ export const Reglas = z.object({
   sitiosFijos: z.object({ hidro: z.int().positive(), geotermia: z.int().positive(), bombeo: z.int().positive() }), sitiosMinimos: z.record(z.string(), z.int().min(0)),
   minimosFosiles: z.boolean(), costoAlmacenMWh: z.number().min(0), prestamoPaso: pos,
   rescate: z.object({ dinero: pos, alegria: z.number().min(0).max(100) }), bonoPregunta: z.number().min(0),
+  contadores: z.object({ corteMinimo: z.number().min(0).max(1) }),
   poblar: z.object({ alegriaMinima: z.number().min(0).max(100), opciones: z.array(z.object({ hab: z.int().positive(), precio: pos, alegria: pos, entorno: pos })).min(1) }),
 });
 const costo = z.object({ fijo: z.number().min(0), hab: z.number().min(0) });

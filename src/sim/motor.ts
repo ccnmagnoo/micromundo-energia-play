@@ -32,6 +32,8 @@ export class Partida {
   malos = 0; bien = 0; ganoDia = -1; fin: '' | 'quiebra' | 'revocatoria' | 'colapso ambiental' = ''; plazoCumplido = false;
   deuda = 0; orden: Orden = 'limpio'; eventos: Evento[] = []; preguntas: Pregunta[] = []; rescates = 0; sinMedalla = false; ajuste: Ajuste | null; tiempo: Tiempo = { cielo: 'despejado', viento: 7, ola: .4 }; pronostico: Tiempo[] = [];
   dif: string; modoId: string; modo: Modo; d: Dificultad; semilla: number; mapa: Mapa | null; referencia: boolean; sinEventos: boolean;
+  /** Contadores de toda la partida. Un corte son horas seguidas en que las centrales no alcanzan; los daños de un temporal no cuentan. */
+  cortes = 0; horasCorte = 0; enCorte = false; molestias = 0; protestas = 0; private molestaDesde = new Map<number, number>();
   private azar: number; private ids = 1; private diaGen = 0;
   private ac = { D: 0, F: 0, fMax: 0, vert: 0, g: {} as Record<string, number>, co2: 0, aire: 0, comb: 0 };
 
@@ -179,7 +181,7 @@ export class Partida {
     const d = this.dia % DIAS_ANIO, a = Math.floor(this.anio); if (this.sinEventos) return;
     if (this.modo.preguntas && d === 0 && a > 0) this.preguntas.push({ id: elegirPregunta(this), dia: this.dia, resp: -1 });
     if (!diasEvento(this.semilla, a, this.d.eventosPorAno, DIAS_ANIO).includes(d)) return;
-    const e = sortear(this); if (!e) return; this.eventos.push(e); if (e.tipo === 'temporal') this.tiempo = { ...this.tiempo, cielo: 'tormenta', viento: EV.temporal.viento };
+    const e = sortear(this); if (!e) return; this.eventos.push(e); if (e.tipo === 'protesta') { this.protestas++; this.molestias++; } if (e.tipo === 'temporal') this.tiempo = { ...this.tiempo, cielo: 'tormenta', viento: EV.temporal.viento };
   }
   private amanecer() {
     while (this.pronostico.length <= this.d.pronosticoDias) { this.pronostico.push(siguienteTiempo(this.pronostico.at(-1) ?? this.tiempo, this.diaGen++, this.d.volatilidadClima, this.r)); }
@@ -194,10 +196,11 @@ export class Partida {
     const h = this.hora, act = this.us.filter(u => this.lista(u)), perfil = 1 + (B.perfilHora[h]! - 1) * (1 - .06 * 2.5 * this.n('redIntel'));
     const calor = this.activo('calor'), seco = this.activo('sequia'), caro = this.activo('combustible'), golpe = this.activo('temporal');
     const demanda = this.demandaMedia(K.climatizacion[this.est]! * (calor ? calor.resp === 'a' ? EV.calor.climatizacionCampana : EV.calor.climatizacion : 1)) * perfil, s = sol(this.est, h), v = vientoHora(this.tiempo.viento, h);
-    for (const u of this.us) u.prod = 0;
+    const antes = this.enCorte; for (const u of this.us) u.prod = 0;
     const corte = golpe && golpe.resp !== 'a' && h >= EV.temporal.horas[0] && h < EV.temporal.horas[1] && golpea(this, golpe) ? EV.temporal.corte : 0;
     const x = despachar(act, demanda * (1 - corte), { cielo: this.tiempo.cielo, viento: v, ola: this.tiempo.ola, sol: s, techoMW: .15 * this.n('techosSolares') * this.pob / 1000, impuesto: this.impuesto(), potenciaFosil: 1 - .20 * this.n('captura'),
       orden: this.orden, minimos: REGLAS.minimosFosiles && !this.referencia, topeEmbalse: seco && seco.resp !== 'b' ? EV.sequia.topeGuardando : 1, factorCombustible: caro ? EV.combustible.factor : 1, respaldoMW: seco?.resp === 'b' ? EV.sequia.respaldo * demanda / perfil : 0 });
+    this.enCorte = x.falta > demanda * REGLAS.contadores.corteMinimo; if (this.enCorte) { this.horasCorte++; if (!antes) this.cortes++; }
     x.demanda = demanda; x.falta += demanda * corte;
     const a = this.ac; a.D += demanda; a.F += x.falta; a.vert += x.vertido; a.fMax = Math.max(a.fMax, x.falta / demanda);
     for (const [t, e] of Object.entries(x.gen)) a.g[t] = (a.g[t] ?? 0) + e;
@@ -209,6 +212,8 @@ export class Partida {
 
   private cerrarDia(act: Unidad[]) {
     for (const [n, e] of this.eventos.entries()) if (!e.resp) { this.responder(n, EV[e.tipo].defecto); e.solo = true; }
+    const sigue = new Set(this.molestan(act).map(u => u.id)); for (const id of this.molestaDesde.keys()) if (!sigue.has(id)) this.molestaDesde.delete(id);
+    for (const id of sigue) { const d = this.molestaDesde.get(id) ?? this.dia; this.molestaDesde.set(id, d); if ((this.dia - d) % DIAS_ANIO === 0) this.molestias++; }
     const caro = this.activo('combustible');
     const { D, F, g, vert, fMax } = this.ac, tax = this.impuesto(), hab = this.pob; let co2 = 0, aire = 0, combustible = 0;
     for (const [t, e] of Object.entries(g)) { if (t === 'techos') continue; if (t === 'respaldo') { co2 += e * C.ciclo!.co2KgMWh; continue; } const c = C[t]!; co2 += e * c.co2KgMWh * (FOSILES.includes(t) ? 1 - .85 * this.n('captura') : 1); aire += e * c.aire * (1 - .30 * this.n('filtros')); combustible += e * c.combustibleMWh * (caro ? EV.combustible.factor : 1); }
@@ -233,6 +238,8 @@ export class Partida {
     return act.reduce((s, u) => s + this.rechazoDe(u) * C[u.tipo]!.mw / mw, 0) * 1.6;
   }
   rechazoDe(u: Unidad) { const c = C[u.tipo]!, edad = Math.max(0, this.dia - u.listaDia) / 24; return c.rechazo * Math.min(B.fatigaMax, Math.max(.3, 1 + c.fatigaAnual * edad)) * u.pesoRechazo; }
+  /** Centrales que hoy molestan a los vecinos: las mismas que pueden causar una protesta. Cada una suma una molestia al empezar y otra por cada año que siga así. */
+  molestan(act = this.us.filter(u => this.lista(u))) { return act.filter(u => this.rechazoDe(u) >= EV.protesta.rechazoMin); }
   private revisarFin() {
     const x = B.derrota, d = this.d, quiebra = this.debe > d.deudaMax + 1e-6, triste = this.alegria < x.alegria;
     this.malos = quiebra || triste || this.entorno < x.entorno ? this.malos + 1 : 0;

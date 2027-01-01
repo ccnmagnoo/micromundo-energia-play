@@ -15,7 +15,7 @@ import { Guia, LECTURA, semillaConNubes, type Paso } from '../estado/guia.ts';
 import { nombre, txt, usarModo } from '../i18n/textos.ts';
 import { pintarEvento, pintarPregunta, pintarResumen } from './evento.ts';
 import { iniciarBalance, pintarBalance } from './balance.ts';
-import { anillo, pintarBarra } from './barra.ts';
+import { anillo, detalleCortes, detalleMolestias, pintarBarra } from './barra.ts';
 import { pintarFicha } from './ficha.ts';
 import { iniciarGlobo } from './globo.ts';
 import { pintarGuia } from './guia.ts';
@@ -66,8 +66,10 @@ const DE_FIN: Record<string, string> = { victoria: 'ciudad', plazo: 'reloj', qui
 function mostrarFin(clave: keyof typeof txt.fin) {
   sonido.efecto(clave === 'victoria' ? 'victoria' : 'derrota'); $velocidad.set(0); const [t, d] = txt.fin[clave] as [string, string], libre = clave === 'victoria' || clave === 'plazo';
   const T = txt.interfaz, limpia = p.limpiaAnual(), dato = (k: string, ic: string, n: string, v: string, x: number, meta: string) => `<li class="${x >= 1 ? 'lograda' : ''}" style="--c:var(--${k})">${anillo(x, icono(ic) + (x >= 1 ? `<i class="hecho">${icono('ok')}</i>` : ''))}<b>${v}</b><span>${n}</span><small>Meta ${meta}</small></li>`;
+  const suma = (ic: string, n: string, v: number, nota: string) => `<li class="${v ? '' : 'cero'}">${icono(ic)}<b>${ent(v)}</b><span>${n}<small>${nota}</small></span></li>`;
   $('#fin-cuerpo').innerHTML = `<header class="fin-cab"><span class="sello ${clave} ${clave === 'victoria' ? p.medalla : ''}">${icono(DE_FIN[clave] ?? 'ciudad')}</span><div><h2>${t}</h2>${clave === 'victoria' && p.medalla ? `<p class="medalla ${p.medalla}">Medalla de ${p.medalla}, año ${Math.ceil(p.ganoDia / DIAS_ANIO)}</p>` : ''}</div></header><p>${d}</p>${clave === 'victoria' && !p.medalla ? `<p class="medalla">Sin medalla: ${p.ajuste ? 'es una partida personalizada' : 'la ciudad ya había usado toda la ayuda'}.</p>` : ''}
-    <ul class="logros">${dato('gente', 'gente', 'Población', ent(p.pob), p.pob / p.d.metaPoblacion, ent(p.d.metaPoblacion))}${dato('alegria', 'alegria', T.alegria, ent(p.alegria), p.alegria / p.d.metaIndice, String(p.d.metaIndice))}${dato('entorno', 'entorno', T.entorno, ent(p.entorno), p.entorno / p.d.metaIndice, String(p.d.metaIndice))}${dato('limpia', 'rayo', 'Energía limpia', pct(limpia), limpia / p.d.metaLimpia, pct(p.d.metaLimpia))}</ul>`;
+    <ul class="logros">${dato('gente', 'gente', 'Población', ent(p.pob), p.pob / p.d.metaPoblacion, ent(p.d.metaPoblacion))}${dato('alegria', 'alegria', T.alegria, ent(p.alegria), p.alegria / p.d.metaIndice, String(p.d.metaIndice))}${dato('entorno', 'entorno', T.entorno, ent(p.entorno), p.entorno / p.d.metaIndice, String(p.d.metaIndice))}${dato('limpia', 'rayo', 'Energía limpia', pct(limpia), limpia / p.d.metaLimpia, pct(p.d.metaLimpia))}</ul>
+    <ul class="balances">${suma('protesta', T.molestias, p.molestias, detalleMolestias(p))}${suma('corte', T.cortes, p.cortes, detalleCortes(p))}</ul>`;
   $('#fin-seguir').hidden = !libre; $('#fin-resumen').hidden = !escolar; if (!libre) borrar(); ($('#fin') as unknown as HTMLDialogElement).showModal();
 }
 function revisarFin() { if (p.fin && !finVisto) { finVisto = true; mostrarFin(p.fin); } else if (p.ganoDia >= 0 && !victoriaVista) { victoriaVista = true; plazoVisto = true; mostrarFin('victoria'); } else if (p.plazoCumplido && !plazoVisto) { plazoVisto = true; mostrarFin('plazo'); } }

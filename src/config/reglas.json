@@ -23,6 +23,7 @@
   "prestamoPaso": 500,
   "rescate": { "dinero": 1500, "alegria": 45 },
   "bonoPregunta": 150,
+  "contadores": { "corteMinimo": 0.02 },
   "poblar": {
     "alegriaMinima": 40,
     "opciones": [
