@@ -45,7 +45,7 @@ export class Mundo {
   pantalla(tipo: string, s: Sitio) { const a = apoyo(this.p.mapa!, tipo, s), v = new THREE.Vector3(a.x, a.y + 1.6, a.z).project(this.camara.cam); return { x: (v.x + 1) / 2 * this.camara.ancho, y: (1 - v.y) / 2 * this.camara.alto }; }
   /** Posición horizontal de la ciudad en la pantalla. */
   get ciudadX() { const m = this.p.mapa!; return (new THREE.Vector3(m.ci + .5 - m.H, 1, m.cj + .5 - m.H).project(this.camara.cam).x + 1) / 2 * this.camara.ancho; }
-  irA(s: Sitio) { const H = this.p.mapa!.H; this.camara.centrar(s.i - H + 2, s.j - H + 2, Math.max(1.4, this.camara.zoom)); }
+  irA(tipo: string, s: Sitio) { const a = apoyo(this.p.mapa!, tipo, s); this.camara.visitar(a.x, a.y + 1, a.z); }
 
   cuadro(dt: number, frac: number, vel: number, sel: { construir: string | null; sitio: Sitio | null; unidad: number | null }, ciclo: boolean) {
     const p = this.p, m = p.mapa!, f = p.horas.at(-1); this.t += dt * (vel ? Math.sqrt(vel) : .25); this.fps = this.fps ? this.fps + (1 / Math.max(.001, dt) - this.fps) * .05 : 1 / Math.max(.001, dt);
