@@ -1,5 +1,5 @@
 // Motor del juego: determinista, sin DOM ni Three.js. Avanza por horas y cierra índices, caja y población cada día.
-import { B, C, DIF, EV, K, M, MOD, PREGUNTAS, REGLAS } from './datos.ts';
+import { B, C, DIF, EV, K, M, MOD, PREGUNTAS, REGLAS, metaEficiencia } from './datos.ts';
 import type { Dificultad, Modo } from '../config/esquema.ts';
 import { despachar, type Hora, type Orden, type Unidad } from './despacho.ts';
 import { estacion, siguienteTiempo, sol, vientoHora, type Tiempo } from './clima.ts';
@@ -40,7 +40,7 @@ export class Partida {
   constructor({ dif = 'normal', modo = 'general', semilla = 1, mapa = null, ajuste = null, ingresos, referencia = false }: Opciones = {}) {
     const m = MOD[modo], b = DIF[dif] && { ...DIF[dif]!, ...(ingresos === undefined ? null : { ingresos }), ...ajuste }; if (!m || !b || !m.grados.includes(dif)) throw new Error(`El modo ${modo} no ofrece el grado ${dif}`);
     this.ingresosGrado = b.ingresos; this.dif = dif; this.modoId = modo; this.modo = m; this.semilla = semilla; this.mapa = mapa; this.referencia = this.sinEventos = referencia; this.ajuste = ajuste && Object.keys(ajuste).length ? ajuste : null; this.sinMedalla = !!this.ajuste;
-    this.d = { ...b, metaAnio: m.metaAnio ?? b.metaAnio, ingresos: b.ingresos * (referencia ? 1 : m.escalaIngresos), metaLimpia: b.metaLimpia * m.escalaMetaLimpia, metaPoblacion: Math.round(b.metaPoblacion * m.escalaMetaPoblacion) };
+    this.d = { ...b, metaAnio: m.metaAnio ?? b.metaAnio, ingresos: b.ingresos * (referencia ? 1 : m.escalaIngresos), metaLimpia: b.metaLimpia * m.escalaMetaLimpia, metaPoblacion: Math.round(b.metaPoblacion * m.escalaMetaPoblacion), metaEficiencia: metaEficiencia(modo, dif) };
     this.dinero = this.d.dineroInicial; this.azar = semilla >>> 0;
     for (const [t, n] of Object.entries(B.centralesIniciales)) for (let k = 0; k < n; k++) {
       const sitio = mapa && buscarSitio(mapa, t, s => -Math.abs(distanciaCiudad(mapa, t, s) - 2) - (this.mapa!.tipo[s.j * mapa.N + s.i] === 'bosque' ? 9 : 0) - this.us.reduce((a, u) => a + (Math.hypot(u.sitio!.i - s.i, u.sitio!.j - s.j) < 3 ? 1 : 0), 0));
@@ -54,6 +54,12 @@ export class Partida {
   get anio() { return this.dia / DIAS_ANIO; }
   get est() { return estacion(this.dia); }
   n(k: string) { return this.mej[k] ?? 0; }
+  /** Mejoras que hacen gastar menos energía y que ofrece este modo. */
+  get deEficiencia() { return Object.keys(M).filter(k => M[k]!.eficiencia && this.mejoraEnCatalogo(k)); }
+  /** Medidas de eficiencia tomadas: cada nivel de una mejora de eficiencia cuenta como una. */
+  get medidas() { return this.deEficiencia.reduce((s, k) => s + this.n(k), 0); }
+  /** Parte del consumo eléctrico que se evita hoy gracias a esas medidas. */
+  ahorro() { const con = this.demandaMedia(), mej = this.mej; this.mej = Object.fromEntries(Object.entries(mej).filter(([k]) => !M[k]!.eficiencia)); const sin = this.demandaMedia(); this.mej = mej; return 1 - con / sin; }
   cuenta(t: string) { return this.us.filter(u => u.tipo === t).length; }
   lista(u: Unidad) { return u.listaDia * 24 <= this.t; }
   capex(t: string) { return C[t]!.capex * this.d.capex * Math.max(.4, (1 - C[t]!.aprendizajeAnual) ** this.anio) * (1 - this.descuento(t)); }

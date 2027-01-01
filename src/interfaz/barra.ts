@@ -23,6 +23,11 @@ export function detalleMolestias(p: Partida, ahora = false) {
   return [n ? `${ent(n)} ${n === 1 ? 'fue protesta' : 'fueron protestas'}` : p.molestias ? 'Sin protestas' : 'Nadie se ha quejado', ahora && l.length ? `Ahora molesta: ${l.join(', ')}` : ''].filter(Boolean).join('. ');
 }
 export const detalleCortes = (p: Partida) => p.horasCorte ? `${ent(p.horasCorte)} ${p.horasCorte === 1 ? 'hora' : 'horas'} sin energía suficiente` : 'La energía siempre alcanzó';
+/** Lo que se logró con la eficiencia, en una frase. */
+export function detalleEficiencia(p: Partida) {
+  const a = Math.round(p.ahorro() * 100); if (!p.medidas) return p.modo.textos === 'escolar' ? 'Aún no usas ninguna' : 'El consumo sigue igual';
+  return p.modo.textos === 'escolar' ? a >= 2 ? `Ahorras ${a} de cada 100 partes de electricidad` : 'Tu ciudad empezó a gastar menos' : `La ciudad consume ${a} % menos electricidad`;
+}
 export function pintarBarra(p: Partida) {
   const u = p.hist.at(-1), neto = u ? u.ingreso - u.costo : 0, d = p.d, l = p.limpiaAnual(), T = txt.interfaz, simple = !$cifras.get(), sube = neto >= 0;
   const medida = (k: string, ic: string, nombre: string, valor: string, x: number, meta: string, mal = false, nota = '', toca = '') => `<button ${toca ? `data-h="${toca}"` : ''} class="medida ${mal ? 'mal' : ''} ${x >= 1 ? 'lograda' : ''}" data-k="r-${k}" data-tip="${nombre}|${valor}${meta ? `. Meta: ${meta}` : ''}${nota}" style="--c:var(--${k})" aria-label="${nombre}: ${valor}">${anillo(x, icono(ic) + (x >= 1 ? `<i class="hecho">${icono('ok')}</i>` : ''))}<b>${valor}</b></button>`;
@@ -30,7 +35,7 @@ export function pintarBarra(p: Partida) {
   pintar($('#datos'), `<button class="medida riqueza ${p.dinero < 0 ? 'mal' : ''}" data-h="finanzas" data-k="finanzas" style="--c:var(--oro)" data-tip="Caja|${ent(p.dinero)} créditos${u ? `, ${sube ? 'ganas' : 'pierdes'} ${ent(Math.abs(neto))} al día` : ''}. Toca para ver las cuentas" aria-label="Caja: ${ent(p.dinero)} créditos. Ver cuentas">${anillo(1, icono('dinero'))}<span><b>${ent(p.dinero)}</b><small class="${sube ? 'sube' : 'baja'}">${u ? `${sube ? '▲' : '▼'}${simple ? '' : ` ${signo(neto, ent)}`}` : ''}${p.deuda ? `<em>debes ${ent(p.deuda)}</em>` : ''}</small></span>${tendencia(p.hist.slice(-24).map(h => h.dinero))}</button>`
     + medida('gente', 'gente', 'Población', ent(p.pob), p.pob / d.metaPoblacion, ent(d.metaPoblacion), false, '. Toca para traer vecinos', 'vecinos') + indice('alegria', T.alegria, p.alegria, 30) + indice('entorno', T.entorno, p.entorno, 35)
     + medida('limpia', 'rayo', 'Energía limpia', simple ? ANIMO[animo(l, d.metaLimpia)]! : pct(l), l / d.metaLimpia, simple ? '' : pct(d.metaLimpia), false, simple ? '' : ' (último año)')
-    + `<span class="contadores">${contador('molestias', 'protesta', T.molestias, p.molestias, detalleMolestias(p, true), p.molestan().length > 0)}${contador('cortes', 'corte', T.cortes, p.cortes, detalleCortes(p), p.enCorte)}</span>`);
+    + `<span class="contadores">${contador('molestias', 'protesta', T.molestias, p.molestias, detalleMolestias(p, true), p.molestan().length > 0)}${contador('cortes', 'corte', T.cortes, p.cortes, detalleCortes(p), p.enCorte)}<button class="contador eficiencia ${p.medidas >= d.metaEficiencia ? 'bien' : ''}" data-familia="mejoras" data-k="r-eficiencia" data-tip="${T.eficiencia}: ${p.medidas}|Sugeridas: ${d.metaEficiencia}. ${detalleEficiencia(p)}. Toca para verlas" aria-label="${T.eficiencia}: ${p.medidas} de ${d.metaEficiencia} sugeridas. Ver cuáles">${icono('eficiencia')}<b>${p.medidas}<i>/${d.metaEficiencia}</i></b></button></span>`);
   const dia = p.dia % DIAS_ANIO, est = txt.estacion[p.est as keyof typeof txt.estacion];
   pintar($('#fecha'), `<span class="estacion" data-k="fecha" data-tip="${est}, día ${dia % B.diasEstacion + 1}|Año ${Math.floor(p.anio) + 1} de ${d.metaAnio}">${anillo(p.anio / d.metaAnio, icono(p.est))}</span><span><b>${String(p.hora).padStart(2, '0')}:00</b><small>Año ${Math.floor(p.anio) + 1}<i>/${d.metaAnio}</i></small></span>`);
 }

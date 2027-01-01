@@ -190,6 +190,7 @@
     "carbonViejo": "Los vecinos se quejan más del carbón cada año.",
     "desbloqueo": "Nuevo: {n}",
     "peligro": "La ciudad está en crisis. Tiempo para corregirlo: {n}.",
+    "eficiencia": "Llegaste a las {n} medidas de eficiencia sugeridas.",
     "metas": "Cumples todas las metas. Mantenlas {n} más para ganar.",
     "rescate": "La ciudad recibió ayuda. {n}",
     "sinAyuda": "Se acabó la ayuda. Puedes seguir jugando, sin medalla.",
@@ -225,7 +226,9 @@
     "impuesto": "Impuesto al CO₂",
     "rechazo": "Rechazo vecinal",
     "molestias": "Molestias vecinales",
-    "cortes": "Cortes de energía"
+    "cortes": "Cortes de energía",
+    "eficiencia": "Medidas de eficiencia",
+    "esEficiencia": "Cuenta como medida de eficiencia"
   },
   "eventos": {
     "calor": {

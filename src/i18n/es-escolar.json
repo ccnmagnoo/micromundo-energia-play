@@ -15,7 +15,9 @@
     "alegria": "Alegría",
     "entorno": "Naturaleza",
     "impuesto": "Multa por contaminar",
-    "rechazo": "Vecinos molestos"
+    "rechazo": "Vecinos molestos",
+    "eficiencia": "Ideas para ahorrar energía",
+    "esEficiencia": "Es una idea para ahorrar energía"
   },
   "centrales": {
     "carbon": {

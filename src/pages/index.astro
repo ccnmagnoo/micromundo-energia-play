@@ -8,7 +8,7 @@ import portada from '../assets/portada.png';
 import foto from '../assets/developer.jpg';
 import Developer from '../assets/Developer.astro';
 import { icono } from '../interfaz/iconos.ts';
-import { DIF, MOD } from '../sim/datos.ts';
+import { DIF, metaEficiencia, MOD } from '../sim/datos.ts';
 import { CONTROLES } from '../sim/ajuste.ts';
 import { ent, pct } from '../interfaz/formato.ts';
 
@@ -20,7 +20,7 @@ const NOMBRES: Record<string, [string, string]> = {
 const lema: Record<string, string> = { relajado: 'Más dinero y clima amable', normal: 'El punto de partida', dificil: 'Más eventos, menos caja', experto: 'Cada decisión cuenta' };
 // El clima empeora con la dificultad, del sol a la tormenta.
 const CLIMA: Record<string, [string, string]> = { relajado: ['despejado', '#a5dc6b'], normal: ['parcial', '#f1c967'], dificil: ['lluvia', '#f5a262'], experto: ['tormenta', '#ff8f80'] };
-const metas = Object.fromEntries(Object.entries(MOD).map(([m, x]) => [m, Object.fromEntries(x.grados.map(g => { const d = DIF[g]!; return [g, `${ent(d.metaPoblacion * x.escalaMetaPoblacion)} habitantes, ${pct(d.metaLimpia * x.escalaMetaLimpia)} de energía limpia y ${d.metaIndice} de alegría y ${m === 'escolar' ? 'naturaleza' : 'entorno'}, en ${x.metaAnio ?? d.metaAnio} años.`]; }))]));
+const metas = Object.fromEntries(Object.entries(MOD).map(([m, x]) => [m, Object.fromEntries(x.grados.map(g => { const d = DIF[g]!; return [g, `${ent(d.metaPoblacion * x.escalaMetaPoblacion)} habitantes, ${pct(d.metaLimpia * x.escalaMetaLimpia)} de energía limpia y ${d.metaIndice} de alegría y ${m === 'escolar' ? 'naturaleza' : 'entorno'}, en ${x.metaAnio ?? d.metaAnio} años. ${m === 'escolar' ? `Te ayudará usar ${metaEficiencia(m, g)} ideas para ahorrar energía` : `Se sugieren ${metaEficiencia(m, g)} medidas de eficiencia energética`}.`]; }))]));
 ---
 <!doctype html>
 <html lang="es">

@@ -11,19 +11,19 @@ export const Central = z.object({
 }).refine(c => c.tipo !== 'almacen' || (c.mwh !== undefined && c.eficiencia !== undefined), 'un almacén necesita mwh y eficiencia');
 export const Mejora = z.object({
   nombre: z.string(), niveles: z.int().min(1).max(5), costoFijo: z.number().min(0), costoHab: z.number().min(0),
-  desbloqueoPob: z.int().min(0), efecto: z.record(z.string(), z.number()), alegria: z.number(),
+  desbloqueoPob: z.int().min(0), efecto: z.record(z.string(), z.number()), alegria: z.number(), eficiencia: z.boolean().default(false),
 });
 export const Dificultad = z.object({
   nombre: z.string(), dineroInicial: z.number().positive(), ingresos: z.number().min(0.5).max(2), capex: z.number().min(0.5).max(2),
   demandaAnual: z.number().min(0).max(0.1), volatilidadClima: z.number().min(0).max(2),
   impuestoCO2Inicial: z.number().min(0), impuestoCO2Anual: z.number().min(0), sensibilidadSocial: z.number().min(0.25).max(3),
   eventosPorAno: z.int().min(0).max(12), pronosticoDias: z.int().min(0).max(7), interesAnual: pct, deudaMax: z.number().min(0),
-  metaAnio: z.int().min(5).max(100), metaPoblacion: z.int().positive(), metaLimpia: pct, metaIndice: z.number().min(0).max(100),
+  metaAnio: z.int().min(5).max(100), metaPoblacion: z.int().positive(), metaLimpia: pct, metaIndice: z.number().min(0).max(100), metaEficiencia: z.int().positive(),
 });
 export const Modo = z.object({
   nombre: z.string(), edad: z.string(), grados: z.array(z.string()).min(1),
   centrales: z.array(z.string()).nullable(), mejoras: z.array(z.string()).nullable(),
-  metaAnio: z.int().min(5).max(100).nullable(), escalaMetaPoblacion: z.number().positive(), escalaMetaLimpia: z.number().positive().max(1), escalaIngresos: z.number().positive(), escalaDesbloqueo: z.number().positive(), escalaCrecimiento: z.number().positive(),
+  metaAnio: z.int().min(5).max(100).nullable(), escalaMetaPoblacion: z.number().positive(), escalaMetaLimpia: z.number().positive().max(1), escalaMetaEficiencia: z.number().positive().max(1), escalaIngresos: z.number().positive(), escalaDesbloqueo: z.number().positive(), escalaCrecimiento: z.number().positive(),
   derrota: z.boolean(), rescates: z.int().min(0), textos: z.enum(['general', 'escolar']), fichas: z.boolean(), preguntas: z.boolean(), compartir: z.boolean(),
 });
 export const Modos = z.record(z.string(), Modo);

@@ -47,7 +47,7 @@ export function pintarFicha(p: Partida, s: Seleccion) {
     pintar(pie, `${corta ? '' : `<button data-h="sugerir" data-k="sugerir" data-tip="Sugerir un lugar" aria-label="Sugerir un lugar" class="cuadrado">${icono('buscar')}</button>`}<button class="principal" data-h="construir" data-k="construir" ${puede.ok ? '' : 'disabled'}>Construir</button>`);
   } else if (s.q === 'mejora') {
     const k = s.tipo, m = M[k]!, puede = p.puedeMejorar(k), lleno = p.n(k) >= m.niveles;
-    pintar(cuerpo, `${cabeza(`<span class="sello">${icono(k)}</span>`, nombre(k), lleno ? 'Completa' : precio(p.costoMej(k)))}<div class="nivel" role="img" aria-label="Nivel ${p.n(k)} de ${m.niveles}">${niveles(p, k)}</div>${razones(TM[k]!)}${puede.ok ? efecto(p, { a: 'mejorar', tipo: k }) : `<p class="estado mal" role="status">${icono('alerta')}<span>${MOT[puede.motivo]}</span></p>`}`);
+    pintar(cuerpo, `${cabeza(`<span class="sello">${icono(k)}</span>`, nombre(k), lleno ? 'Completa' : precio(p.costoMej(k)))}<div class="nivel" role="img" aria-label="Nivel ${p.n(k)} de ${m.niveles}">${niveles(p, k)}</div>${m.eficiencia ? `<p class="chapas"><span class="ahorro">${icono('eficiencia')}${I.esEficiencia}</span></p>` : ''}${razones(TM[k]!)}${puede.ok ? efecto(p, { a: 'mejorar', tipo: k }) : `<p class="estado mal" role="status">${icono('alerta')}<span>${MOT[puede.motivo]}</span></p>`}`);
     pintar(pie, `<button class="principal" data-h="mejorar" data-k="mejorar" ${puede.ok ? '' : 'disabled'}>Subir de nivel</button>`);
   } else if (s.q === 'finanzas') {
     const u = p.hist.at(-1), paso = REGLAS.prestamoPaso, general = p.modo.textos === 'general', pide = Math.min(paso, p.puedePedir), menos = Math.min(paso, p.deuda), neto = u ? u.ingreso - u.costo : 0;

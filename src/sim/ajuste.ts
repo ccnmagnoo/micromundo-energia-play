@@ -2,7 +2,7 @@
 import type { Dificultad } from '../config/esquema.ts';
 import { DIF } from './datos.ts';
 
-export type Parametro = Exclude<keyof Dificultad, 'nombre'>;
+export type Parametro = Exclude<keyof Dificultad, 'nombre' | 'metaEficiencia'>;
 export type Ajuste = Partial<Record<Parametro, number>>;
 export type Control = { min: number; max: number; paso: number };
 /** El orden fija la letra de cada parámetro en el código: agregar solo al final. */

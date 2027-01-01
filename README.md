@@ -31,6 +31,7 @@ Usa 1x, 4x u 8x. Las líneas de puntos muestran qué centrales están alimentand
 
 - **Mezcla fuentes.** De noche no hay sol, y a veces no hay viento. Las baterías guardan lo que sobra.
 - **Gasta menos.** En **Ciudad** hay mejoras, como las luces LED, que bajan el consumo.
+- **Ahorra energía.** Las mejoras marcadas con el rayo y la flecha son medidas de eficiencia, y cada nivel cuenta como una. Se sugieren 6, 8, 11 o 14 según la dificultad, o 3, 4 o 6 ideas en el modo escolar. Ayudan a ganar, pero no son obligatorias.
 - **Mira el humo.** Si contaminas mucho, el pasto se seca, el agua se enturbia y la gente se molesta.
 - **No te endeudes de más.** Mucha deuda, poca alegría o un entorno muy dañado durante 10 días seguidos terminan la partida. En el modo escolar llega ayuda.
 
@@ -76,6 +77,7 @@ Falta para las entregas siguientes: capas de información, tres ranuras de guard
 - `src/config/*.json`: balance, dificultad, clima y terreno, copiados de la SPEC. Un valor inválido detiene la compilación.
 - `src/config/dificultad.json`: Experto usa ingresos 0,68 y obra 1,07 (la SPEC dice 0,92 y 1,08). Multiplicado por `escalaIngresos`, 0,68 deja a Experto casi con los ingresos originales, sin el 40 % de los demás grados, para que gane cerca del 60 % de las partidas simuladas. Una partida guardada conserva los ingresos con que empezó.
 - `src/config/modos.json`, `escalaIngresos`: 1,4 en general y 2,07 en escolar (antes 1 y 1,15), a pedido de Carlos para que la partida avance más rápido. Con eso, la estrategia de transición gana siempre en `npm run balance`, salvo en Experto, donde gana cerca del 60 % (la SPEC pide entre 40 % y 70 %).
+- `src/config/dificultad.json`, `metaEficiencia`: medidas de eficiencia que se sugieren. En el modo escolar se multiplica por `escalaMetaEficiencia` de `modos.json`. Cuentan las mejoras con `"eficiencia": true` en `mejoras.json`.
 - `src/config/reglas.json`, `contadores`: parte de la demanda sin cubrir desde la que una hora cuenta como corte. Horas seguidas son un solo corte, y los daños de un temporal no cuentan. Cada central que pasa `protesta.rechazoMin` (en `eventos.json`) suma una molestia al empezar y otra por cada año que siga así, y cada protesta suma una más.
 - `src/config/reglas.json`: reglas propias del juego: terrenos válidos, sitios fijos, rescate, bono por pregunta, mínimos fósiles.
 - `src/config/eventos.json`: duración, costo y efecto de cada evento. La SPEC fija los efectos principales; los costos de las respuestas y el riesgo del temporal son valores propios.
