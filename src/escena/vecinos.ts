@@ -26,22 +26,22 @@ export class Senales {
 export function recorrido(s: number, L: number, sx: number, sz: number) { return s < 2 * L ? { x: sx * (s - L), z: sz * L, dx: sx, dz: 0 } : { x: sx * L, z: sz * (3 * L - s), dx: 0, dz: -sz }; }
 
 /** Textura con un icono del juego. El dibujo llega un instante después, cuando el navegador lo convierte. */
-function lamina(pintar: (c: CanvasRenderingContext2D) => void, n: string, color: string, caja: [number, number, number], w = 128, h = 128) {
+export function lamina(pintar: (c: CanvasRenderingContext2D) => void, n: string, color: string, caja: [number, number, number], w = 128, h = 128) {
   const e = document.createElement('canvas'); e.width = w; e.height = h; const c = e.getContext('2d')!, t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; pintar(c);
   const poner = (q: string) => { const f = new Image(); f.onload = () => { c.clearRect(0, 0, w, h); pintar(c); c.drawImage(f, ...[caja[0], caja[1], caja[2], caja[2]] as const); t.needsUpdate = true; }; f.src = `data:image/svg+xml,${encodeURIComponent(icono(q).replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"`))}`; };
   poner(n); return { t, poner };
 }
-const globo = (borde: string) => (c: CanvasRenderingContext2D) => { c.beginPath(); c.arc(64, 54, 48, Math.PI * .62, Math.PI * .38); c.lineTo(64, 124); c.closePath(); c.fillStyle = '#0b2f32'; c.fill(); c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = borde; c.stroke(); };
+export const globo = (borde: string) => (c: CanvasRenderingContext2D) => { c.beginPath(); c.arc(64, 54, 48, Math.PI * .62, Math.PI * .38); c.lineTo(64, 124); c.closePath(); c.fillStyle = '#0b2f32'; c.fill(); c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = borde; c.stroke(); };
 const pancarta = (c: CanvasRenderingContext2D) => { c.fillStyle = '#f3e4bd'; c.fillRect(0, 0, 128, 96); c.lineWidth = 8; c.strokeStyle = '#c8553d'; c.strokeRect(4, 4, 120, 88); };
-const plano = (t: THREE.Texture, encima: boolean) => { const m = new THREE.MeshBasicNodeMaterial({ transparent: encima, depthWrite: !encima, depthTest: !encima, side: THREE.DoubleSide }), x = texture(t, uv()); m.colorNode = x.rgb; m.opacityNode = x.a; if (encima) m.mrtNode = mrt({ normal: vec4(0) }); return m; };
+export const plano = (t: THREE.Texture, encima: boolean) => { const m = new THREE.MeshBasicNodeMaterial({ transparent: encima, depthWrite: !encima, depthTest: !encima, side: THREE.DoubleSide }), x = texture(t, uv()); m.colorNode = x.rgb; m.opacityNode = x.a; if (encima) m.mrtNode = mrt({ normal: vec4(0) }); return m; };
 
 /** Ficha de juego de mesa: cabeza redonda, brazos abiertos y dos piernas. */
-function meeple(bajo: boolean) {
+export function meeple(bajo: boolean) {
   const s = new THREE.Shape(); s.moveTo(-.17, 0); s.lineTo(-.045, 0); s.lineTo(0, .09); s.lineTo(.045, 0); s.lineTo(.17, 0); s.lineTo(.1, .2); s.lineTo(.21, .25); s.quadraticCurveTo(.23, .33, .16, .335); s.lineTo(.08, .345);
   s.absarc(0, .42, .095, -.75, Math.PI + .75, false); s.lineTo(-.16, .335); s.quadraticCurveTo(-.23, .33, -.21, .25); s.lineTo(-.1, .2); s.closePath();
   return new THREE.ExtrudeGeometry(s, { depth: .13, bevelEnabled: false, curveSegments: bajo ? 3 : 7 }).translate(0, 0, -.065);
 }
-const ROPA = ['#e4572e', '#ffc94f', '#4a8fd0', '#6fae4c', '#a56bc8', '#f0e0c0'].map(x => new THREE.Color(x)), TELAS = ['#e4572e', '#ffc94f', '#5fdac0'].map(x => new THREE.Color(x));
+export const ROPA = ['#e4572e', '#ffc94f', '#4a8fd0', '#6fae4c', '#a56bc8', '#f0e0c0'].map(x => new THREE.Color(x)), TELAS = ['#e4572e', '#ffc94f', '#5fdac0'].map(x => new THREE.Color(x));
 
 export class EscenaVecinos {
   grupo = new THREE.Group(); private senales: Senales; private cuantos = 26; private gente: Instancias; private palos: Instancias; private carteles: Instancias; private banderas: Instancias; private globosCorte: Instancias; private globosQueja: Instancias; private chispas: Instancias;
@@ -64,7 +64,7 @@ export class EscenaVecinos {
   /** Brillo de las ventanas que siguen encendidas: titubea durante un corte, sin destellos. */
   get titubeo() { return this.quieto ? 1 - .35 * this.luz : 1 - this.luz * (.3 + .25 * Math.sin(this.t * 5) * Math.sin(this.t * 2.3)); }
   /** Calles cortadas por la marcha, para desviar los autos. */
-  get cortadas() { const { L, sx, sz } = this.ruta; return this.marcha > .05 ? { x: sx * L, z: sz * L } : null; }
+  get cortadas() { const { L, sx, sz } = this.ruta; return this.marcha > .05 ? { x: [sx * L], z: [sz * L] } : { x: [], z: [] }; }
 
   animar(p: Partida, dt: number, cimas: Cima[], radio: number, cam: THREE.OrthographicCamera, ancho: number, globos: boolean) {
     const real = Math.min(dt, .1), s = this.senales, ev = p.activo('protesta'), nueva = s.paso(real, { corte: p.enCorte, protesta: !!ev, molestias: p.molestias, molestan: p.molestan().length > 0 }), k = 1 - Math.exp(-real * 5), t = this.t += real, n = cimas.length;

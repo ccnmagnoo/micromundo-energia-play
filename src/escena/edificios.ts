@@ -82,17 +82,17 @@ export class Ciudad {
     for (const q of [this.muros, this.techos, this.planos, this.ventanas, this.oscuras, this.paneles, this.arboles, this.piezas, this.aguas2, this.civico, this.plaza]) q.terminar();
     this.postes.empezar(); this.focos.empezar(); this.halos.empezar(); const luz = ap < .5; for (const f of this.faroles) if (f.d < this.radio - .6) { this.postes.poner(f.x, f.y, f.z); this.focos.poner(f.x + .08, f.y + .45, f.z); if (luz) this.halos.poner(f.x + .08, f.y + .09, f.z); } this.postes.terminar(); this.focos.terminar(); this.halos.terminar();
   }
-  /** `titubeo` baja la luz durante un corte; `cortadas` son las calles que ocupa una protesta. */
-  animar(t: number, pob: number, noche: number, titubeo = 1, cortadas: { x: number; z: number } | null = null) {
+  /** `titubeo` baja la luz durante un corte; `cortadas` son las calles que ocupa una protesta o un grupo que llega. */
+  animar(t: number, pob: number, noche: number, titubeo = 1, cortadas: { x: number[]; z: number[] } = { x: [], z: [] }) {
     this.mVentana.emissiveIntensity = noche * 1.5 * titubeo; const enc = this.apagadas < .5 ? noche * titubeo : 0; this.brillo.value = enc * .55; this.mFoco.color.set('#cfd6d2').lerp(this.cFoco, enc); this.balizas.empezar(); if (noche > .35 && Math.sin(t * 2.4) > -.2) for (const [x, y, z] of this.altas) this.balizas.poner(x, y, z); this.balizas.terminar(); const m = this.m, n = Math.min(44, Math.round(6 + pob / 1100)), L = 2 * REGLAS.ciudad.radio + 1, y = .66;
     this.tranvias.empezar(); this.coches.empezar(); this.estelas.empezar();
     for (const [k, a] of this.autos.slice(0, n).entries()) {
-      if (cortadas && a.linea === (a.eje ? cortadas.z : cortadas.x)) continue;
+      if ((a.eje ? cortadas.z : cortadas.x).includes(a.linea)) continue;
       const ida = a.fase * 10 % 2 < 1 ? 1 : -1, p = ((t * a.v + a.fase) % L) * ida - ida * L / 2, q = a.linea + .5 + ida * .2, cx = m.ci - m.H, cz = m.cj - m.H;
       if (a.eje) this.coches.poner(cx + p + .5, y, cz + q, .34, .15, .18, ida > 0 ? 0 : Math.PI, 0, a.color); else this.coches.poner(cx + q, y, cz + p + .5, .34, .15, .18, -ida * Math.PI / 2, 0, a.color);
       if (k % 10 < this.n.autos * 9) { const s = p - ida * .34; if (a.eje) this.estelas.poner(cx + s + .5, y + .03, cz + q, .3, .05, .1); else this.estelas.poner(cx + q, y + .03, cz + s + .5, .1, .05, .3); }
     }
-    const cx = m.ci - m.H, cz = m.cj - m.H; for (let k = 0; k < this.n.bus * 2; k++) { const s = ((t * .9 + k * 5.3) % L) - L / 2 + .5, lin = [-2, 2, -6, 6, -2, 2][k]! + .5; if (cortadas && lin - .5 === (k % 2 ? cortadas.z : cortadas.x)) continue; if (k % 2) this.tranvias.poner(cx + s, y, cz + lin, 1.1, .34, .26, 0, 0, this.tranvia); else this.tranvias.poner(cx + lin, y, cz + s, 1.1, .34, .26, Math.PI / 2, 0, this.tranvia); }
+    const cx = m.ci - m.H, cz = m.cj - m.H; for (let k = 0; k < this.n.bus * 2; k++) { const s = ((t * .9 + k * 5.3) % L) - L / 2 + .5, lin = [-2, 2, -6, 6, -2, 2][k]! + .5; if ((k % 2 ? cortadas.z : cortadas.x).includes(lin - .5)) continue; if (k % 2) this.tranvias.poner(cx + s, y, cz + lin, 1.1, .34, .26, 0, 0, this.tranvia); else this.tranvias.poner(cx + lin, y, cz + s, 1.1, .34, .26, Math.PI / 2, 0, this.tranvia); }
     this.tranvias.terminar(); this.coches.terminar(); this.estelas.terminar();
   }
 }
